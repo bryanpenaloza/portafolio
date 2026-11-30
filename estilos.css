@@ -876,30 +876,38 @@ body:not(.oscuro) .guia-acomodo { border-color: rgba(0, 0, 0, 0.18); background:
 body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); background: rgba(0, 0, 0, 0.08); }
 
 /* =====================================================================
-   9. Celular: archivos en cuadrícula, dock abajo y ventanas a pantalla completa
+   9. Celular: el mismo escritorio (fondo, archivos regados, dock y ventanas),
+      con todo a un tamaño cómodo para el dedo
    ===================================================================== */
 @media (max-width: 700px) {
-  body { overflow: auto; overflow-x: hidden; }
   .menu.solo-escritorio, .estado-icono { display: none; }
   .menu-titulo { padding: 0 8px; }
   .reloj { font-size: 12px; }
   .mancha { width: 90vmax; height: 90vmax; filter: blur(70px); }
-  /* El reel completo arriba, para que tu nombre se lea sobre los archivos */
-  .fondo-video { object-fit: contain; object-position: 50% 0; }
-  .escritorio { position: relative; inset: auto; padding: max(150px, 38vw) 14px 120px; }
-  .archivos { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 4px; }
-  .archivos .icono { position: static; width: 100%; min-width: 0; }
-  .icono-foto img { height: 64px; max-width: 100%; }
 
-  .dock { bottom: 8px; max-width: calc(100% - 12px); gap: 2px; padding: 5px 6px 7px; overflow-x: auto; border-radius: 24px; scrollbar-width: none; }
+  /* Archivos regados como en el computador, un poco más grandes y fáciles de tocar */
+  .archivos .icono { width: 86px; padding: 4px 2px; }
+  .archivos .icono-foto img { height: 58px; max-width: 74px; }
+  .archivos .icono-nombre { font-size: 11px; }
+  .archivos .icono-img { transition: transform 0.15s var(--curva), background 0.15s; }
+  .archivos .icono:active .icono-img { transform: scale(0.9); }
+
+  /* Dock con íconos grandes para el dedo */
+  .dock { bottom: 10px; max-width: calc(100% - 16px); gap: 3px; padding: 6px 8px; overflow-x: auto; border-radius: 26px; scrollbar-width: none; }
   .dock::-webkit-scrollbar { display: none; }
   .dock-item { width: 40px; height: 40px; margin: 0; }
+  .dock-item:active .dock-icono { transform: scale(0.88); }
+  .dock-icono { transition: transform 0.15s var(--curva); }
   .dock-item.solo-escritorio, .dock-separador { display: none; }
   .dock-nombre { display: none; }
 
-  .ventana { inset: 30px 0 0 !important; width: 100% !important; height: auto !important; border-radius: 16px 16px 0 0; }
-  .v-cuerpo { padding-bottom: 76px; }
-  .ventana-unificada .v-barra { position: static; height: 44px; pointer-events: auto; background: var(--barra); }
+  /* Ventanas: tarjetas grandes con su semáforo, sobre el escritorio y encima del dock */
+  .ventana { inset: 32px 6px 70px !important; width: auto !important; height: auto !important; border-radius: 18px; }
+  .ventana-info, .ventana-acerca, .ventana-atajos { inset: auto 10px 80px !important; height: min(460px, calc(100% - 120px)) !important; top: auto !important; }
+  .v-barra { height: 46px; padding: 0 10px 0 16px; }
+  .luz { width: 14px; height: 14px; }
+  .semaforo { gap: 9px; }
+  .ventana-unificada .v-barra { position: static; height: 46px; pointer-events: auto; background: var(--barra); }
   .finder { flex-direction: column; }
   .finder-lateral { display: flex; gap: 4px; width: auto; margin: 8px 8px 0; padding: 6px; overflow-x: auto; }
   .finder-lateral p { display: none; }
@@ -907,10 +915,13 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .finder-barra { gap: 8px; padding: 0 10px; }
   .buscador { width: 38%; }
   .finder-iconos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 4px; padding: 12px 10px; }
+  .finder-iconos:has(.icono-video) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .finder-iconos .icono-video .icono-foto img { height: 150px; }
   .preview { flex-direction: column; }
   .ventana-unificada .pv-miniaturas { order: 2; flex-direction: row; width: auto; height: 84px; margin: 0 8px 8px; padding: 8px; overflow-x: auto; }
   .pv-miniaturas button { width: 60px; }
   .pv-foto { margin: 0 8px; }
+  .sitio-abrir { padding: 6px 10px; }
   .sobre-mi, .servicios { padding: 28px 20px 30px; }
   .sm-grid { grid-template-columns: 1fr; gap: 20px; }
   .sm-foto { max-width: 220px; }
@@ -922,6 +933,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .centro-control { left: 8px; right: 8px; width: auto; }
   @keyframes notif-entrar-movil { from { transform: translateY(-140%); } }
   @keyframes notif-salir-movil { to { transform: translateY(-140%); opacity: 0; } }
+}
 }
 
 /* =====================================================================

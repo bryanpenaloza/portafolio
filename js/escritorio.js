@@ -70,24 +70,20 @@ let semillaEscritorio = Math.floor(Math.random() * 1e9);
 function ordenarEscritorio(semilla = semillaEscritorio) {
   semillaEscritorio = semilla;
   const iconos = $$("#archivos > .icono");
-  if (esCelular()) {
-    return iconos.forEach((el, i) => {
-      el.hidden = false;
-      el.style.cssText = `--retraso:${Math.min(i, 24) * 28}ms`;
-    });
-  }
   const r = aleatorio(semilla);
   const capa = $("#archivos").getBoundingClientRect();
 
   const dock = $("#dock").getBoundingClientRect();
   const titulo = zonaTitulo(capa);
-  const anchoIcono = 98;
-  const altoIcono = 100;
+  // En celular los íconos son un poco más angostos (ver estilos.css) y caben más
+  const celular = esCelular();
+  const anchoIcono = celular ? 86 : 98;
+  const altoIcono = celular ? 92 : 100;
   // Zona donde pueden caer: todo el escritorio menos la franja del dock (ni a sus lados) y tu nombre
-  const minX = 14;
-  const maxX = capa.width - anchoIcono - 14;
+  const minX = celular ? 4 : 14;
+  const maxX = capa.width - anchoIcono - (celular ? 4 : 14);
   const minY = 8;
-  const maxY = dock.top - capa.top - altoIcono - 34;
+  const maxY = dock.top - capa.top - altoIcono - (celular ? 14 : 34);
   const libre = (x, y) => !(titulo && x < titulo.right && x + anchoIcono > titulo.left && y < titulo.bottom && y + altoIcono > titulo.top);
   // Desordenados a propósito, como un escritorio de verdad: cada ícono prueba varios puntos al azar
   // (con más suerte cerca del centro) y se queda con el que esté más lejos de los demás.
@@ -110,7 +106,7 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
       if (d > distancia) [mejor, distancia] = [[x, y], d];
     }
     // Demasiado encimado: mejor no mostrarlo
-    el.hidden = !mejor || distancia < 62;
+    el.hidden = !mejor || distancia < (celular ? 70 : 62); // en celular, menos encimados (los demás siguen en las carpetas)
     if (el.hidden) return;
     puestos.push(mejor);
     el.style.left = `${Math.round(mejor[0])}px`;
