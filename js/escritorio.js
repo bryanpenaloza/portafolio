@@ -98,15 +98,17 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
   orden.forEach((el) => {
     let mejor = null;
     let distancia = -1;
-    for (let k = 0; k < 64; k++) {
+    // En celular no se enciman nunca: solo valen los lugares donde el ícono cabe entero
+    const choca = (x, y) => celular && puestos.some(([px, py]) => Math.abs(x - px) < anchoIcono - 2 && Math.abs(y - py) < altoIcono - 4);
+    for (let k = 0; k < (celular ? 160 : 64); k++) {
       const x = azarX();
       const y = azarY();
-      if (!libre(x, y)) continue;
+      if (!libre(x, y) || choca(x, y)) continue;
       const d = separacion(x, y);
       if (d > distancia) [mejor, distancia] = [[x, y], d];
     }
-    // Demasiado encimado: mejor no mostrarlo
-    el.hidden = !mejor || distancia < (celular ? 70 : 62); // en celular, menos encimados (los demás siguen en las carpetas)
+    // Demasiado encimado: mejor no mostrarlo (sigue en su carpeta)
+    el.hidden = !mejor || (!celular && distancia < 62);
     if (el.hidden) return;
     puestos.push(mejor);
     el.style.left = `${Math.round(mejor[0])}px`;
