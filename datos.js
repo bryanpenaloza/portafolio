@@ -705,6 +705,8 @@ const DATOS = {
         descripcion: "Diseño y desarrollo de este sitio: un escritorio de Mac hecho con HTML, CSS y JavaScript, publicado en GitHub Pages.",
         portada: "img/web/portafolio-1.webp",
         galeria: ["img/web/portafolio-1.webp", "img/web/portafolio-2.webp", "img/web/portafolio-3.webp"],
+        // Se abre en vivo, como en Safari (el portafolio dentro del portafolio)
+        sitio: "https://bryanpenaloza.github.io/",
         escritorio: false,
       },
     ],
