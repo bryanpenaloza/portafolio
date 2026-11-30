@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" id="vista" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- En celulares y tabletas se ve el mismo escritorio que en el computador (como "ver versión de escritorio") -->
+  <script>if (Math.min(screen.width, screen.height) < 820) document.getElementById("vista").content = "width=1024, viewport-fit=cover";</script>
+  <title>Bryan Peñaloza — Portafolio</title>
+  <meta name="description" content="Bryan Peñaloza, artista visual: fotografía, video, diseño gráfico y diseño web. Un portafolio que se recorre como un escritorio de Mac.">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bryan Peñaloza — Portafolio">
+  <meta property="og:description" content="Fotografía, video, diseño gráfico y diseño web.">
+  <meta property="og:url" content="https://bryanpenaloza.github.io/">
+  <meta property="og:image" content="https://bryanpenaloza.github.io/img/vista-previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bryanpenaloza.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0f'/%3E%3Cpath d='M16 5l2.2 7.2L25.6 10.6 19.8 16l5.8 5.4-7.4-1.6L16 27l-2.2-7.2-7.4 1.6L12.2 16 6.4 10.6l7.4 1.6z' fill='%23c9b3ff'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="img/reel-fondo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bloqueado">
+  <!-- Fondo de pantalla: el reel en video (o manchas de color) -->
+  <div class="fondo" id="fondo" aria-hidden="true"></div>
+
+  <!-- Barra de menús -->
+  <header class="menubar" id="menubar">
+    <nav class="menus" id="menus" aria-label="Menús"></nav>
+    <div class="estado" id="estado"><span class="reloj" id="reloj"></span></div>
+  </header>
+
+  <!-- Escritorio: archivos sueltos y carpetas -->
+  <main class="escritorio" id="escritorio">
+    <h1 class="solo-lectores">Bryan Peñaloza — Portafolio de fotografía, video y diseño</h1>
+    <div class="archivos" id="archivos"></div>
+  </main>
+  <div id="ventanas"></div>
+
+  <!-- Dock -->
+  <nav class="dock" id="dock" aria-label="Dock"></nav>
+
+  <!-- Menú del clic derecho y notificaciones -->
+  <div class="menu-contextual" id="menu-contextual" role="menu" hidden></div>
+  <div class="avisos" id="aviso" role="status" aria-live="polite"></div>
+
+  <noscript><p class="sin-js">Este portafolio necesita JavaScript para funcionar.</p></noscript>
+
+  <!-- Tu contenido -->
+  <script src="datos.js"></script>
+  <!-- El escritorio (en orden: cada archivo usa lo de los anteriores) -->
+  <script src="js/base.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/ventanas.js"></script>
+  <script src="js/finder.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/escritorio.js"></script>
+  <script src="js/dock.js"></script>
+  <script src="js/menus.js"></script>
+  <script src="js/detalles.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>
