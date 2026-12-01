@@ -1,22 +1,21 @@
 // =====================================================================
-//  Celular: pantalla de inicio al estilo iPhone (iOS)
-//  En el celular no se ve el escritorio de Mac: se ve una pantalla de inicio como la del iPhone,
-//  con la cuadrícula de 4 columnas, widgets (tu reel y tu Selección), las apps, "Buscar" y el dock
-//  de vidrio. Las apps se abren a pantalla completa: "‹ Inicio" o deslizar hacia arriba desde la
-//  barrita de abajo las cierra. En el computador nada de esto se ve (ver estilos.css, parte 11).
+//  Celular: pantalla de inicio con la distribución del iPhone y el aspecto de Mac
+//  Cuadrícula de 4 columnas como el iPhone, con widgets (tu reel y tu Selección), "Buscar" y el dock,
+//  pero con la barra de menús, las carpetas azules, los documentos y las ventanas de Mac.
+//  El botón rojo cierra la ventana; deslizar hacia arriba desde la barrita de abajo también. En el computador nada de esto se ve (ver estilos.css, parte 11).
 // =====================================================================
 
 // Las apps de la pantalla de inicio. icono: nombre de iconos.js
 const APPS_IOS = {
   carpetas: [
-    { nombre: "Fotografía", icono: "photoshop", abrir: (o) => abrirFinder("Fotografía", o) },
-    { nombre: "Video", icono: "davinci", abrir: (o) => abrirFinder("Video", o) },
-    { nombre: "Diseño", icono: "illustrator", abrir: (o) => abrirFinder("Diseño gráfico", o) },
-    { nombre: "Web", icono: "web", abrir: (o) => abrirFinder("Diseño web", o) },
+    { nombre: "Fotografía", icono: "carpeta", mac: true, abrir: (o) => abrirFinder("Fotografía", o) },
+    { nombre: "Video", icono: "carpeta", mac: true, abrir: (o) => abrirFinder("Video", o) },
+    { nombre: "Diseño", icono: "carpeta", mac: true, abrir: (o) => abrirFinder("Diseño gráfico", o) },
+    { nombre: "Web", icono: "carpeta", mac: true, abrir: (o) => abrirFinder("Diseño web", o) },
   ],
   resto: [
-    { nombre: "Sobre mí", icono: "notas", abrir: abrirSobre },
-    { nombre: "Servicios", icono: "servicios", abrir: abrirServicios },
+    { nombre: "Sobre mí", icono: "doc-sobre", mac: true, abrir: abrirSobre },
+    { nombre: "Servicios", icono: "doc-servicios", mac: true, abrir: abrirServicios },
     { nombre: "Instagram", icono: "instagram", enlace: () => red("Instagram")?.url },
     { nombre: "TikTok", icono: "tiktok", enlace: () => red("TikTok")?.url },
     { nombre: "Facebook", icono: "facebook", enlace: () => red("Facebook")?.url },
@@ -29,11 +28,12 @@ const APPS_IOS = {
   ],
 };
 
-// Un ícono de app: cuadro redondeado (squircle) y su nombre debajo
-function appIOS({ nombre, icono, abrir, enlace }, conNombre = true) {
+// Un ícono: las apps van en cuadro redondeado (squircle); las carpetas y documentos de Mac (mac: true)
+// se ven tal cual, como en el escritorio
+function appIOS({ nombre, icono, abrir, enlace, mac }, conNombre = true) {
   const url = enlace?.();
   if (enlace && !url) return null;
-  const hijos = [crear("span", { className: "icono-img ios-icono", innerHTML: svgIcono(icono) }), conNombre ? crear("span", { className: "ios-nombre", textContent: nombre }) : null];
+  const hijos = [crear("span", { className: `icono-img ios-icono${mac ? " ios-mac" : ""}`, innerHTML: svgIcono(icono) }), conNombre ? crear("span", { className: "ios-nombre", textContent: nombre }) : null];
   const el = url
     ? crear("a", { className: "ios-app", href: url, target: "_blank", rel: "noopener", "aria-label": nombre }, hijos)
     : crear("button", { type: "button", className: "ios-app", "aria-label": nombre }, hijos);
