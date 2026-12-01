@@ -13,20 +13,30 @@ const APPS_IOS = {
     { nombre: "Diseño", icono: "carpeta", mac: true, abrir: (o) => abrirFinder("Diseño gráfico", o) },
     { nombre: "Web", icono: "carpeta", mac: true, abrir: (o) => abrirFinder("Diseño web", o) },
   ],
-  resto: [
+  // Lo tuyo: quién eres, qué haces y cómo escribirte
+  tuyo: [
     { nombre: "Sobre mí", icono: "doc-sobre", mac: true, abrir: abrirSobre },
     { nombre: "Servicios", icono: "doc-servicios", mac: true, abrir: abrirServicios },
+    { nombre: "Contacto", icono: "mail", abrir: (o) => abrirContacto(o) },
+    { nombre: "Acerca de", icono: "acerca", abrir: abrirAcercaDe },
+  ],
+  // Tus redes
+  redes: [
     { nombre: "Instagram", icono: "instagram", enlace: () => red("Instagram")?.url },
     { nombre: "TikTok", icono: "tiktok", enlace: () => red("TikTok")?.url },
     { nombre: "Facebook", icono: "facebook", enlace: () => red("Facebook")?.url },
-  ],
-  dock: [
-    { nombre: "Archivos", icono: "finder", abrir: (o) => abrirFinder(null, o) },
-    { nombre: "Fotos", icono: "fotos", abrir: abrirSeleccion },
-    { nombre: "Mail", icono: "mail", abrir: (o) => abrirContacto(o) },
     { nombre: "WhatsApp", icono: "whatsapp-app", enlace: () => red("WhatsApp")?.url },
   ],
+  // Dock como el de Mac: Finder, Fotos y la papelera
+  dock: [
+    { nombre: "Finder", icono: "finder", abrir: (o) => abrirFinder(null, o) },
+    { nombre: "Fotos", icono: "fotos", abrir: abrirSeleccion },
+    { nombre: "Papelera", icono: "papelera", mac: true, abrir: abrirPapelera },
+  ],
 };
+
+// Ícono de "Acerca de": tu logo ✶ en un cuadro oscuro, como una app
+ICONOS.acerca = `<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="21" fill="#17131f"/><g transform="translate(22 22) scale(3.5)"><path d="M8 0l1.6 5.2L15 4 10.8 8 15 12l-5.4-1.2L8 16l-1.6-5.2L1 12l4.2-4L1 4l5.4 1.2z" fill="#c9b3ff"/></g></svg>`;
 
 // Un ícono: las apps van en cuadro redondeado (squircle); las carpetas y documentos de Mac (mac: true)
 // se ven tal cual, como en el escritorio
@@ -76,7 +86,8 @@ function construirIOS() {
     conNombre(widgetReel, DATOS.nombre),
     conNombre(widgetFotos, "Selección"),
     ...APPS_IOS.carpetas.map((a) => appIOS(a)),
-    ...APPS_IOS.resto.map((a) => appIOS(a)).filter(Boolean),
+    ...APPS_IOS.tuyo.map((a) => appIOS(a)).filter(Boolean),
+    ...APPS_IOS.redes.map((a) => appIOS(a)).filter(Boolean),
   ]);
   const ios = crear("div", { className: "ios", id: "ios" }, [
     pantalla,
