@@ -71,7 +71,7 @@ function crearDiafragma() {
 
 function iniciarSesion(alEntrar) {
   const cuerpo = document.body;
-  const interfaz = ["#menubar", "#escritorio", "#dock"].map((s) => $(s));
+  const interfaz = ["#menubar", "#escritorio", "#dock", "#ios"].map((s) => $(s)).filter(Boolean);
   cuerpo.classList.add("bloqueado");
   interfaz.forEach((el) => (el.inert = true));
 

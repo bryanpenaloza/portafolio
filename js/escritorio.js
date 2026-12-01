@@ -70,7 +70,8 @@ let semillaEscritorio = Math.floor(Math.random() * 1e9);
 function ordenarEscritorio(semilla = semillaEscritorio) {
   semillaEscritorio = semilla;
   const iconos = $$("#archivos > .icono");
-  if (esCelular()) return ordenarCelular(iconos, semilla);
+  // En celular no se ve el escritorio: se ve la pantalla de inicio estilo iPhone (js/ios.js)
+  if (esCelular()) return;
   $("#archivos").style.height = "";
   const r = aleatorio(semilla);
   const capa = $("#archivos").getBoundingClientRect();
@@ -124,40 +125,6 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
     const d = Math.hypot(el.offsetLeft + anchoIcono / 2 - cx, el.offsetTop + altoIcono / 2 - cy);
     el.style.setProperty("--retraso", `${Math.round(40 + (d / lejos) * 520)}ms`);
   });
-}
-
-// Celular: solo las carpetas y los documentos (Sobre mí y Servicios), grandes y regados al azar
-// debajo del reel con tu nombre. Las fotos y los diseños están dentro de las carpetas.
-function ordenarCelular(iconos, semilla) {
-  const r = aleatorio(semilla);
-  const capa = $("#archivos");
-  const ancho = capa.clientWidth;
-  const anchoIcono = 112;
-  const altoIcono = 128;
-  const arriba = Math.round(innerWidth * 0.5625) + 8; // debajo del reel
-  const abajo = Math.max(arriba + altoIcono * 2, innerHeight - 24 - 108); // hasta el dock
-  // Dos columnas con un desorden suave: cada ícono cae en su casilla, corrido un poco al azar
-  const visibles = iconos.filter((el) => !el.querySelector(".icono-foto"));
-  iconos.forEach((el) => (el.hidden = !visibles.includes(el)));
-  const casillas = visibles.map((_, i) => i).sort(() => r() - 0.5);
-  const filas = Math.ceil(visibles.length / 2);
-  const altoFila = Math.max(altoIcono, (abajo - arriba) / filas);
-  const anchoColumna = ancho / 2;
-  const puestos = [];
-  visibles.forEach((el, i) => {
-    const casilla = casillas[i];
-    const holguraX = (anchoColumna - anchoIcono) / 2;
-    const holguraY = (altoFila - altoIcono) / 2;
-    const lugar = [
-      (casilla % 2) * anchoColumna + holguraX + (r() - 0.5) * 2 * Math.min(holguraX, 30),
-      arriba + Math.floor(casilla / 2) * altoFila + holguraY + (r() - 0.5) * 2 * Math.min(holguraY, 18),
-    ];
-    puestos.push(lugar);
-    el.style.left = `${Math.round(lugar[0])}px`;
-    el.style.top = `${Math.round(lugar[1])}px`;
-    el.style.setProperty("--retraso", `${Math.round((lugar[1] - arriba) * 0.8)}ms`);
-  });
-  capa.style.height = `${Math.max(...puestos.map(([, y]) => y + altoIcono), abajo)}px`;
 }
 
 function construirEscritorio() {
@@ -244,7 +211,7 @@ function videoFondo() {
     v.setAttribute("aria-hidden", "true");
     $("#fondo").prepend(v);
     // Si el navegador lo pausa (por ejemplo al volver a la pestaña), sigue reproduciendo
-    const seguir = () => $("#fondo").classList.contains("con-video") && !document.hidden && !movimientoReducido && v.play().catch(() => {});
+    const seguir = () => $("#fondo").classList.contains("con-video") && !esCelular() && !document.hidden && !movimientoReducido && v.play().catch(() => {});
     v.addEventListener("pause", seguir);
     document.addEventListener("visibilitychange", seguir);
   }
@@ -265,7 +232,7 @@ function cambiarFondo(n = fondoActual + 1, silencioso = false) {
       v.src = f.video;
     }
     v.muted = true;
-    if (!movimientoReducido) v.play().catch(() => {});
+    if (!movimientoReducido && !esCelular()) v.play().catch(() => {});
   } else {
     v.pause();
   }
