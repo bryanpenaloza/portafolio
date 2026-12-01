@@ -175,6 +175,17 @@ function abrirSesion(p, origen, inicio = 0) {
     if (e.key === "ArrowRight") mostrar(actual + 1);
     else if (e.key === "ArrowLeft") mostrar(actual - 1);
   });
+  // Con el dedo: deslizar la foto a un lado pasa a la siguiente o a la anterior
+  const lienzo = $(".pv-foto", v);
+  let x0 = null;
+  lienzo.addEventListener("pointerdown", (e) => e.pointerType !== "mouse" && (x0 = e.clientX));
+  lienzo.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+  lienzo.addEventListener("pointercancel", () => (x0 = null));
   v.irA = (n) => mostrar(n);
   mostrar(inicio);
   return v;

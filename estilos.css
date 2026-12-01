@@ -942,7 +942,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .preview { flex-direction: column; }
   .ventana-unificada .pv-miniaturas { order: 2; flex-direction: row; width: auto; height: 84px; margin: 0 8px 8px; padding: 8px; overflow-x: auto; }
   .pv-miniaturas button { width: 60px; }
-  .pv-foto { margin: 0 8px; }
+  .pv-foto { margin: 0 8px; touch-action: pan-y; }
   .sitio-abrir { padding: 6px 10px; }
   .sobre-mi, .servicios { padding: 28px 20px 30px; }
   .sm-grid { grid-template-columns: 1fr; gap: 20px; }
