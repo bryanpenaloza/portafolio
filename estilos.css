@@ -890,7 +890,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
      que se recorre con el dedo. Arriba se ve el reel con tu nombre. */
   body { overflow: hidden; }
   .fondo { background-image: radial-gradient(120% 60% at 50% 18%, rgba(109, 40, 217, 0.22), transparent 70%); }
-  .fondo-video { top: 24px; bottom: auto; height: 56.25vw; object-fit: cover; }
+  .fondo-video { top: 24px; bottom: auto; height: 56.25vw; object-fit: cover; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   .escritorio { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .escritorio::-webkit-scrollbar { display: none; }
   .archivos { position: relative; inset: auto; }
