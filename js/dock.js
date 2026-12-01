@@ -5,9 +5,9 @@
 const DOCK = [
   { nombre: "Proyectos", icono: "finder", abrir: (o) => abrirFinder(null, o), ventana: "finder" },
   { nombre: "Selección", icono: "fotos", abrir: abrirSeleccion, ventana: "seleccion" },
-  { nombre: "Photoshop · Fotografía", icono: "photoshop", abrir: (o) => abrirFinder("Fotografía", o), lanza: "finder" },
-  { nombre: "Illustrator · Diseño gráfico", icono: "illustrator", abrir: (o) => abrirFinder("Diseño gráfico", o), lanza: "finder" },
-  { nombre: "DaVinci Resolve · Video", icono: "davinci", abrir: (o) => abrirFinder("Video", o), lanza: "finder" },
+  { nombre: "Photoshop · Fotografía", icono: "photoshop", abrir: (o) => abrirFinder("Fotografía", o), lanza: "finder", movil: false },
+  { nombre: "Illustrator · Diseño gráfico", icono: "illustrator", abrir: (o) => abrirFinder("Diseño gráfico", o), lanza: "finder", movil: false },
+  { nombre: "DaVinci Resolve · Video", icono: "davinci", abrir: (o) => abrirFinder("Video", o), lanza: "finder", movil: false },
   { nombre: "Diseño web", icono: "web", abrir: (o) => abrirFinder("Diseño web", o), lanza: "finder", movil: false },
   { nombre: "Sobre mí", icono: "notas", abrir: abrirSobre, ventana: "sobre" },
   { nombre: "Servicios", icono: "servicios", abrir: abrirServicios, ventana: "servicios", movil: false },

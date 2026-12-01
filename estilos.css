@@ -531,7 +531,7 @@ body .ventana .luz:disabled { background: #d4d4d8; }
 /* Los íconos de la barra lateral usan el color de acento (HIG de Apple) */
 .glifo { display: grid; flex: none; place-items: center; width: 18px; height: 18px; color: var(--azul); }
 .glifo svg { display: block; width: 16px; height: 16px; }
-.finder-principal { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.finder-principal { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .finder-barra { display: flex; flex: none; align-items: center; gap: 12px; height: 52px; padding: 0 12px 0 14px; }
 .finder-iconos { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); align-content: start; gap: 20px 8px; padding: 14px 18px 22px; overflow: auto; }
 .finder-iconos .icono { width: 100%; animation: aparecer 0.35s var(--curva) both; }
@@ -578,7 +578,7 @@ body .ventana .luz:disabled { background: #d4d4d8; }
 .pv-miniaturas button:hover { opacity: 1; }
 .pv-miniaturas button.activa { border-color: var(--azul); opacity: 1; }
 .pv-miniaturas img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.pv-lado { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.pv-lado { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .pv-barra { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 12px 0 16px; }
 .pv-info { flex: none; margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--linea); font-size: 12px; color: var(--suave); }
 .pv-info strong { color: var(--texto); font-weight: 600; }
@@ -894,28 +894,32 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .escritorio { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .escritorio::-webkit-scrollbar { display: none; }
   .archivos { position: relative; inset: auto; }
-  .archivos .icono { width: 86px; padding: 4px 2px; touch-action: manipulation; }
-  .archivos .icono-foto img { height: 62px; max-width: 78px; }
-  .archivos .icono-nombre { font-size: 11px; }
+  .archivos .icono { width: 112px; padding: 6px 2px; gap: 8px; touch-action: manipulation; }
+  .archivos .icono-img { width: 88px; height: 74px; }
+  .archivos .icono-documento .icono-img { width: 68px; height: 84px; margin-bottom: 0; }
+  .archivos .icono-nombre { font-size: 13.5px; font-weight: 600; }
   .archivos .icono-img { transition: transform 0.15s var(--curva), background 0.15s; }
   .archivos .icono:active .icono-img { transform: scale(0.9); }
   /* En las listas con el dedo se puede deslizar aunque empiece sobre un ícono */
   .finder-iconos .icono { touch-action: manipulation; }
+  .finder-iconos, .v-cuerpo, .pv-miniaturas { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   /* Botones del semáforo más fáciles de tocar */
   .luz::before { content: ""; position: absolute; inset: -9px; }
 
   /* Dock con íconos grandes para el dedo */
-  .dock { bottom: 10px; max-width: calc(100% - 16px); gap: 3px; padding: 6px 8px; overflow-x: auto; border-radius: 26px; scrollbar-width: none; }
+  .dock { bottom: 10px; max-width: calc(100% - 16px); gap: 8px; padding: 9px 12px 7px; overflow-x: auto; border-radius: 30px; scrollbar-width: none; }
   .dock::-webkit-scrollbar { display: none; }
-  .dock-item { width: 40px; height: 40px; margin: 0; }
+  .dock-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 58px; height: auto; margin: 0; }
+  .dock-icono { width: 52px; height: 52px; flex: none; }
+  .dock-punto { display: none; }
   .dock-item:active .dock-icono { transform: scale(0.88); }
   .dock-icono { transition: transform 0.15s var(--curva); }
   .dock-item.solo-escritorio, .dock-separador { display: none; }
-  .dock-nombre { display: none; }
+  .dock-nombre { position: static; display: block; max-width: 100%; padding: 0; overflow: hidden; translate: none; border: 0; background: none !important; box-shadow: none; color: rgba(255, 255, 255, 0.88) !important; font-size: 10.5px; font-weight: 500; text-overflow: ellipsis; opacity: 1; }
 
   /* Ventanas: tarjetas grandes con su semáforo, sobre el escritorio y encima del dock */
-  .ventana { inset: 32px 6px 70px !important; width: auto !important; height: auto !important; border-radius: 18px; }
-  .ventana-info, .ventana-acerca, .ventana-atajos { inset: auto 10px 80px !important; height: min(460px, calc(100% - 120px)) !important; top: auto !important; }
+  .ventana { inset: 30px 6px 104px !important; width: auto !important; height: auto !important; border-radius: 18px; }
+  .ventana-info, .ventana-acerca, .ventana-atajos { inset: auto 10px 112px !important; height: min(460px, calc(100% - 120px)) !important; top: auto !important; }
   .v-barra { height: 46px; padding: 0 10px 0 16px; }
   .luz { width: 14px; height: 14px; }
   .semaforo { gap: 9px; }

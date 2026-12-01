@@ -126,48 +126,42 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
   });
 }
 
-// Celular: el mismo escritorio, regado al azar, pero más largo que la pantalla para que quepan
-// todos los archivos sin encimarse (se recorre con el dedo). Arriba queda libre el reel con tu nombre;
-// las carpetas y los documentos caen en la primera pantalla.
+// Celular: solo las carpetas y los documentos (Sobre mí y Servicios), grandes y regados al azar
+// debajo del reel con tu nombre. Las fotos y los diseños están dentro de las carpetas.
 function ordenarCelular(iconos, semilla) {
   const r = aleatorio(semilla);
   const capa = $("#archivos");
   const ancho = capa.clientWidth;
-  const anchoIcono = 86;
-  const altoIcono = 100;
-  const arriba = Math.round(innerWidth * 0.5625) + 4; // debajo del reel
-  const primeraPantalla = innerHeight - 24 - 84; // hasta el dock
-  const porFila = Math.max(1, Math.floor(ancho / (anchoIcono + 4)));
-  let alto = arriba + Math.ceil(iconos.length / porFila) * (altoIcono + 34) + 110;
+  const anchoIcono = 112;
+  const altoIcono = 128;
+  const arriba = Math.round(innerWidth * 0.5625) + 8; // debajo del reel
+  const abajo = Math.max(arriba + altoIcono * 2, innerHeight - 24 - 108); // hasta el dock
   const puestos = [];
   const choca = (x, y) => puestos.some(([px, py]) => Math.abs(x - px) < anchoIcono && Math.abs(y - py) < altoIcono);
-  const colocar = (hasta) => {
+  const colocar = () => {
     let mejor = null;
     let distancia = -1;
-    for (let k = 0; k < 220; k++) {
-      const x = 4 + r() * (ancho - anchoIcono - 8);
-      const y = arriba + r() * Math.max(0, hasta - arriba - altoIcono);
+    for (let k = 0; k < 400; k++) {
+      const x = 2 + r() * (ancho - anchoIcono - 4);
+      const y = arriba + r() * Math.max(0, abajo - arriba - altoIcono);
       if (choca(x, y)) continue;
       const d = puestos.reduce((m, [px, py]) => Math.min(m, Math.hypot(x - px, y - py)), Infinity);
       if (d > distancia) [mejor, distancia] = [[x, y], d];
     }
     return mejor;
   };
-  const esFoto = (el) => Boolean(el.querySelector(".icono-foto"));
-  const orden = [...iconos.filter((el) => !esFoto(el)), ...iconos.filter(esFoto).sort(() => r() - 0.5)];
-  orden.forEach((el) => {
-    let lugar = colocar(esFoto(el) ? alto : Math.max(arriba + altoIcono * 2, primeraPantalla));
-    while (!lugar) {
-      alto += altoIcono; // si no cabe, el escritorio se alarga un poco
-      lugar = colocar(alto);
-    }
+  let ultimo = abajo;
+  iconos.forEach((el) => {
+    el.hidden = Boolean(el.querySelector(".icono-foto"));
+    if (el.hidden) return;
+    // Si la pantalla es muy baja y no cabe, va debajo (y se puede bajar con el dedo)
+    const lugar = colocar() || [2 + r() * (ancho - anchoIcono - 4), (ultimo += altoIcono) - altoIcono];
     puestos.push(lugar);
-    el.hidden = false;
     el.style.left = `${Math.round(lugar[0])}px`;
     el.style.top = `${Math.round(lugar[1])}px`;
-    el.style.setProperty("--retraso", `${Math.round(Math.min(lugar[1] - arriba, 900) * 0.6)}ms`);
+    el.style.setProperty("--retraso", `${Math.round((lugar[1] - arriba) * 0.8)}ms`);
   });
-  capa.style.height = `${Math.max(alto, primeraPantalla)}px`;
+  capa.style.height = `${Math.max(...puestos.map(([, y]) => y + altoIcono), abajo)}px`;
 }
 
 function construirEscritorio() {
