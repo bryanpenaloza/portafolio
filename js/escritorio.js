@@ -136,26 +136,22 @@ function ordenarCelular(iconos, semilla) {
   const altoIcono = 128;
   const arriba = Math.round(innerWidth * 0.5625) + 8; // debajo del reel
   const abajo = Math.max(arriba + altoIcono * 2, innerHeight - 24 - 108); // hasta el dock
+  // Dos columnas con un desorden suave: cada ícono cae en su casilla, corrido un poco al azar
+  const visibles = iconos.filter((el) => !el.querySelector(".icono-foto"));
+  iconos.forEach((el) => (el.hidden = !visibles.includes(el)));
+  const casillas = visibles.map((_, i) => i).sort(() => r() - 0.5);
+  const filas = Math.ceil(visibles.length / 2);
+  const altoFila = Math.max(altoIcono, (abajo - arriba) / filas);
+  const anchoColumna = ancho / 2;
   const puestos = [];
-  const choca = (x, y) => puestos.some(([px, py]) => Math.abs(x - px) < anchoIcono && Math.abs(y - py) < altoIcono);
-  const colocar = () => {
-    let mejor = null;
-    let distancia = -1;
-    for (let k = 0; k < 400; k++) {
-      const x = 2 + r() * (ancho - anchoIcono - 4);
-      const y = arriba + r() * Math.max(0, abajo - arriba - altoIcono);
-      if (choca(x, y)) continue;
-      const d = puestos.reduce((m, [px, py]) => Math.min(m, Math.hypot(x - px, y - py)), Infinity);
-      if (d > distancia) [mejor, distancia] = [[x, y], d];
-    }
-    return mejor;
-  };
-  let ultimo = abajo;
-  iconos.forEach((el) => {
-    el.hidden = Boolean(el.querySelector(".icono-foto"));
-    if (el.hidden) return;
-    // Si la pantalla es muy baja y no cabe, va debajo (y se puede bajar con el dedo)
-    const lugar = colocar() || [2 + r() * (ancho - anchoIcono - 4), (ultimo += altoIcono) - altoIcono];
+  visibles.forEach((el, i) => {
+    const casilla = casillas[i];
+    const holguraX = (anchoColumna - anchoIcono) / 2;
+    const holguraY = (altoFila - altoIcono) / 2;
+    const lugar = [
+      (casilla % 2) * anchoColumna + holguraX + (r() - 0.5) * 2 * Math.min(holguraX, 30),
+      arriba + Math.floor(casilla / 2) * altoFila + holguraY + (r() - 0.5) * 2 * Math.min(holguraY, 18),
+    ];
     puestos.push(lugar);
     el.style.left = `${Math.round(lugar[0])}px`;
     el.style.top = `${Math.round(lugar[1])}px`;
