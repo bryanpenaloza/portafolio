@@ -82,7 +82,6 @@ em { font-style: italic; color: var(--acento); }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--azul) 55%, transparent); outline-offset: 1px; }
 .hueco { width: 100%; height: 100%; min-height: 80px; background: linear-gradient(135deg, #ececf0, #dcdce3); }
 /* Texto solo para lectores de pantalla y buscadores */
-.movil-titulo { display: none; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sin-js { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; margin: 0; background: #0b0b0f; color: #fff; font: 500 15px/1.4 var(--ui); }
 
@@ -886,29 +885,20 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .reloj { font-size: 12px; }
   .mancha { width: 90vmax; height: 90vmax; filter: blur(70px); }
 
-  /* Inicio en celular: arriba el reel con tu nombre y debajo una hoja de vidrio que se desliza,
-     con las carpetas y todos los archivos en cuadrícula (se puede bajar con el dedo) */
+  /* Escritorio en celular: el mismo escritorio del computador (fondo, archivos regados con su
+     nombre, dock y barra de menús), con los íconos a buen tamaño y un escritorio más largo
+     que se recorre con el dedo. Arriba se ve el reel con tu nombre. */
   body { overflow: hidden; }
+  .fondo { background-image: radial-gradient(120% 60% at 50% 18%, rgba(109, 40, 217, 0.22), transparent 70%); }
   .fondo-video { top: 24px; bottom: auto; height: 56.25vw; object-fit: cover; }
-  .escritorio { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: calc(56.25vw - 6px); }
+  .escritorio { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .escritorio::-webkit-scrollbar { display: none; }
-  .archivos { position: relative; inset: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 16px 8px; min-height: calc(100% - 20px); padding: 10px 14px 120px; border-radius: 26px 26px 0 0; background: rgba(20, 20, 26, 0.72); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -10px 30px rgba(0, 0, 0, 0.3); }
-  .archivos::before { content: ""; grid-column: 1 / -1; justify-self: center; width: 38px; height: 5px; margin-bottom: 2px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); }
-  .movil-titulo { display: block; grid-column: 1 / -1; margin: 8px 2px -4px; font: 700 20px/1.2 var(--ui); letter-spacing: -0.02em; color: #fff; }
-  .movil-titulo span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; letter-spacing: 0; color: rgba(255, 255, 255, 0.55); }
-  /* Primero carpetas y documentos, luego las fotos y videos */
-  .movil-carpetas { order: 1; }
-  .archivos .icono:not(:has(.icono-foto)) { order: 2; }
-  .movil-archivos { order: 3; margin-top: 14px; }
-  .archivos .icono:has(.icono-foto) { order: 4; }
-  .archivos .icono { position: static; width: auto; min-width: 0; padding: 4px 0; gap: 7px; touch-action: manipulation; }
+  .archivos { position: relative; inset: auto; }
+  .archivos .icono { width: 86px; padding: 4px 2px; touch-action: manipulation; }
+  .archivos .icono-foto img { height: 62px; max-width: 78px; }
+  .archivos .icono-nombre { font-size: 11px; }
   .archivos .icono-img { transition: transform 0.15s var(--curva), background 0.15s; }
-  .archivos .icono:active .icono-img { transform: scale(0.92); }
-  .archivos .icono:not(:has(.icono-foto)) .icono-img { width: 66px; height: 56px; }
-  .archivos .icono-documento:not(:has(.icono-foto)) .icono-img { width: 52px; height: 64px; margin-bottom: 0; }
-  .archivos .icono-foto { width: 100%; }
-  .archivos .icono-foto img { width: 100%; height: auto; max-width: none; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
-  .archivos .icono-nombre { max-width: 100%; font-size: 11.5px; -webkit-line-clamp: 1; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .archivos .icono:active .icono-img { transform: scale(0.9); }
   /* En las listas con el dedo se puede deslizar aunque empiece sobre un ícono */
   .finder-iconos .icono { touch-action: manipulation; }
   /* Botones del semáforo más fáciles de tocar */

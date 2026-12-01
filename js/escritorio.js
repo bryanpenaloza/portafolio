@@ -70,14 +70,8 @@ let semillaEscritorio = Math.floor(Math.random() * 1e9);
 function ordenarEscritorio(semilla = semillaEscritorio) {
   semillaEscritorio = semilla;
   const iconos = $$("#archivos > .icono");
-  // En celular van en cuadrícula, dentro de una hoja que se desliza (ver estilos.css): todos visibles
-  if (esCelular()) {
-    return iconos.forEach((el, i) => {
-      el.hidden = false;
-      el.style.left = el.style.top = "";
-      el.style.setProperty("--retraso", `${Math.min(i, 18) * 30}ms`);
-    });
-  }
+  if (esCelular()) return ordenarCelular(iconos, semilla);
+  $("#archivos").style.height = "";
   const r = aleatorio(semilla);
   const capa = $("#archivos").getBoundingClientRect();
 
@@ -132,6 +126,50 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
   });
 }
 
+// Celular: el mismo escritorio, regado al azar, pero más largo que la pantalla para que quepan
+// todos los archivos sin encimarse (se recorre con el dedo). Arriba queda libre el reel con tu nombre;
+// las carpetas y los documentos caen en la primera pantalla.
+function ordenarCelular(iconos, semilla) {
+  const r = aleatorio(semilla);
+  const capa = $("#archivos");
+  const ancho = capa.clientWidth;
+  const anchoIcono = 86;
+  const altoIcono = 100;
+  const arriba = Math.round(innerWidth * 0.5625) + 4; // debajo del reel
+  const primeraPantalla = innerHeight - 24 - 84; // hasta el dock
+  const porFila = Math.max(1, Math.floor(ancho / (anchoIcono + 4)));
+  let alto = arriba + Math.ceil(iconos.length / porFila) * (altoIcono + 34) + 110;
+  const puestos = [];
+  const choca = (x, y) => puestos.some(([px, py]) => Math.abs(x - px) < anchoIcono && Math.abs(y - py) < altoIcono);
+  const colocar = (hasta) => {
+    let mejor = null;
+    let distancia = -1;
+    for (let k = 0; k < 220; k++) {
+      const x = 4 + r() * (ancho - anchoIcono - 8);
+      const y = arriba + r() * Math.max(0, hasta - arriba - altoIcono);
+      if (choca(x, y)) continue;
+      const d = puestos.reduce((m, [px, py]) => Math.min(m, Math.hypot(x - px, y - py)), Infinity);
+      if (d > distancia) [mejor, distancia] = [[x, y], d];
+    }
+    return mejor;
+  };
+  const esFoto = (el) => Boolean(el.querySelector(".icono-foto"));
+  const orden = [...iconos.filter((el) => !esFoto(el)), ...iconos.filter(esFoto).sort(() => r() - 0.5)];
+  orden.forEach((el) => {
+    let lugar = colocar(esFoto(el) ? alto : Math.max(arriba + altoIcono * 2, primeraPantalla));
+    while (!lugar) {
+      alto += altoIcono; // si no cabe, el escritorio se alarga un poco
+      lugar = colocar(alto);
+    }
+    puestos.push(lugar);
+    el.hidden = false;
+    el.style.left = `${Math.round(lugar[0])}px`;
+    el.style.top = `${Math.round(lugar[1])}px`;
+    el.style.setProperty("--retraso", `${Math.round(Math.min(lugar[1] - arriba, 900) * 0.6)}ms`);
+  });
+  capa.style.height = `${Math.max(alto, primeraPantalla)}px`;
+}
+
 function construirEscritorio() {
   document.title = `${DATOS.nombre} — Portafolio`;
 
@@ -146,12 +184,6 @@ function construirEscritorio() {
       });
     }
   });
-  // Títulos de las secciones, que solo se ven en celular
-  const archivosSueltos = capa.querySelectorAll(".icono-foto").length;
-  capa.append(
-    crear("h2", { className: "movil-titulo movil-carpetas" }, ["Carpetas", crear("span", { textContent: "Toca una para ver los proyectos" })]),
-    crear("h2", { className: "movil-titulo movil-archivos" }, ["Archivos", crear("span", { textContent: `${archivosSueltos} fotos, diseños y videos` })])
-  );
   // La primera vez se acomodan sin deslizarse; después (al "Ordenar") se deslizan a su nuevo lugar
   capa.classList.add("quieto");
   ordenarEscritorio();
@@ -159,7 +191,11 @@ function construirEscritorio() {
   seleccionConMarco();
   $("#escritorio").addEventListener("pointerdown", enfocarEscritorio);
   let espera;
+  let anchoPrevio = innerWidth;
   addEventListener("resize", () => {
+    // En celular la barra del navegador aparece y se esconde al deslizar: eso no debe reordenar
+    if (esCelular() && innerWidth === anchoPrevio) return;
+    anchoPrevio = innerWidth;
     clearTimeout(espera);
     espera = setTimeout(() => ordenarEscritorio(), 120);
   });
