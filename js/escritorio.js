@@ -70,6 +70,14 @@ let semillaEscritorio = Math.floor(Math.random() * 1e9);
 function ordenarEscritorio(semilla = semillaEscritorio) {
   semillaEscritorio = semilla;
   const iconos = $$("#archivos > .icono");
+  // En celular van en cuadrícula, dentro de una hoja que se desliza (ver estilos.css): todos visibles
+  if (esCelular()) {
+    return iconos.forEach((el, i) => {
+      el.hidden = false;
+      el.style.left = el.style.top = "";
+      el.style.setProperty("--retraso", `${Math.min(i, 18) * 30}ms`);
+    });
+  }
   const r = aleatorio(semilla);
   const capa = $("#archivos").getBoundingClientRect();
 
@@ -138,6 +146,12 @@ function construirEscritorio() {
       });
     }
   });
+  // Títulos de las secciones, que solo se ven en celular
+  const archivosSueltos = capa.querySelectorAll(".icono-foto").length;
+  capa.append(
+    crear("h2", { className: "movil-titulo movil-carpetas" }, ["Carpetas", crear("span", { textContent: "Toca una para ver los proyectos" })]),
+    crear("h2", { className: "movil-titulo movil-archivos" }, ["Archivos", crear("span", { textContent: `${archivosSueltos} fotos, diseños y videos` })])
+  );
   // La primera vez se acomodan sin deslizarse; después (al "Ordenar") se deslizan a su nuevo lugar
   capa.classList.add("quieto");
   ordenarEscritorio();
