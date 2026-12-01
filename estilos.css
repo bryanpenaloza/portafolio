@@ -915,7 +915,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .dock-item:active .dock-icono { transform: scale(0.88); }
   .dock-icono { transition: transform 0.15s var(--curva); }
   .dock-item.solo-escritorio, .dock-separador { display: none; }
-  .dock-nombre { position: static; display: block; max-width: 100%; padding: 0; overflow: hidden; translate: none; border: 0; background: none !important; box-shadow: none; color: rgba(255, 255, 255, 0.88) !important; font-size: 10px; font-weight: 500; text-overflow: ellipsis; opacity: 1; }
+  .dock-nombre { position: static; display: block; max-width: 100%; padding: 0; overflow: hidden; translate: none; border: 0; background: none !important; box-shadow: none; color: rgba(255, 255, 255, 0.88) !important; font-size: 10px; font-weight: 500; line-height: 1.35; white-space: nowrap; text-overflow: clip; opacity: 1; }
 
   /* Ventanas: tarjetas grandes con su semáforo, sobre el escritorio y encima del dock */
   .ventana { inset: 30px 6px 104px !important; width: auto !important; height: auto !important; border-radius: 18px; }
