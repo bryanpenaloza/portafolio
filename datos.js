@@ -655,6 +655,8 @@ const DATOS = {
         descripcion: "Diseño de logotipos.",
         portada: "img/proyectos/logos/005.webp",
         galeria: { carpeta: "img/proyectos/logos", cantidad: 8 },
+        // Cada logo se ve como su propio archivo en la carpeta
+        archivos: ["Logo café.png", "Calma Producción.png", "Logo R morado.png", "Logo R claro.png", "Veritaserum.png", "Choribeta negro.png", "Choribeta rojo.png", "Mesa Diversa UTP.png"],
       },
       {
         titulo: "Flayer",
