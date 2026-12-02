@@ -188,9 +188,9 @@ const DATOS = {
         anio: "2026",
         descripcion: "Portadas para reels y casos de pacientes.",
         portada: "img/proyectos/portadas-casos/001.webp",
-        galeria: { carpeta: "img/proyectos/portadas-casos", cantidad: 13 },
-        // Nombre original de cada archivo, en el mismo orden (001, 002…)
-        archivos: ["1-11 Jhair Portada.jpg", "2-11 Portada Camila.jpg", "4_11 - Portada Juan Jose Cadavid.png", "5_11 -  Portada Cara Torcida.png", "PORTADA 8-11 German Diciembre Testimonio asimetría .png", "Portada9-11 German Diciembre Presentación German .png", "portada 6-11 Caso Villa Olímpica.png", "portada AYD.png", "Mesa de trabajo 1 (4).png", "portada sara.png", "portada.png", "Errores Pacientes Postoperatorios.png", "portada (1).png"],
+        galeria: ["img/proyectos/portadas-casos/001.webp", "img/proyectos/portadas-casos/003.webp", "img/proyectos/portadas-casos/004.webp", "img/proyectos/portadas-casos/005.webp", "img/proyectos/portadas-casos/006.webp", "img/proyectos/portadas-casos/007.webp", "img/proyectos/portadas-casos/008.webp", "img/proyectos/portadas-casos/009.webp", "img/proyectos/portadas-casos/010.webp", "img/proyectos/portadas-casos/011.webp", "img/proyectos/portadas-casos/012.webp", "img/proyectos/portadas-casos/013.webp"],
+        // Nombre original de cada archivo, en el mismo orden
+        archivos: ["1-11 Jhair Portada.jpg", "4_11 - Portada Juan Jose Cadavid.png", "5_11 -  Portada Cara Torcida.png", "PORTADA 8-11 German Diciembre Testimonio asimetría .png", "Portada9-11 German Diciembre Presentación German .png", "portada 6-11 Caso Villa Olímpica.png", "portada AYD.png", "Mesa de trabajo 1 (4).png", "portada sara.png", "portada.png", "Errores Pacientes Postoperatorios.png", "portada (1).png"],
         escritorio: false, // no aparece suelto en el escritorio (sí en el Finder y en el buscador)
       },
       {
@@ -666,6 +666,8 @@ const DATOS = {
         descripcion: "Piezas gráficas y flyers.",
         portada: "img/flayer-1.webp",
         galeria: { carpeta: "img/proyectos/flayer", cantidad: 36 },
+        // Cada flyer se ve como su propio archivo en la carpeta (como salen de Illustrator)
+        archivos: ["Mesa de trabajo 1.png", "Mesa de trabajo 2.png", "Mesa de trabajo 3.png", "Mesa de trabajo 4.png", "Mesa de trabajo 5.png", "Mesa de trabajo 6.png", "Mesa de trabajo 7.png", "Mesa de trabajo 8.png", "Mesa de trabajo 9.png", "Mesa de trabajo 10.png", "Mesa de trabajo 11.png", "Mesa de trabajo 12.png", "Mesa de trabajo 13.png", "Mesa de trabajo 14.png", "Mesa de trabajo 15.png", "Mesa de trabajo 16.png", "Mesa de trabajo 17.png", "Mesa de trabajo 18.png", "Mesa de trabajo 19.png", "Mesa de trabajo 20.png", "Mesa de trabajo 21.png", "Mesa de trabajo 22.png", "Mesa de trabajo 23.png", "Mesa de trabajo 24.png", "Mesa de trabajo 25.png", "Mesa de trabajo 26.png", "Mesa de trabajo 27.png", "Mesa de trabajo 28.png", "Mesa de trabajo 29.png", "Mesa de trabajo 30.png", "Mesa de trabajo 31.png", "Mesa de trabajo 32.png", "Mesa de trabajo 33.png", "Mesa de trabajo 34.png", "Mesa de trabajo 35.png", "Mesa de trabajo 36.png"],
       },
       {
         titulo: "Camisetas",
@@ -675,6 +677,8 @@ const DATOS = {
         descripcion: "Diseño de camisetas.",
         portada: "img/camisetas-1.webp",
         galeria: { carpeta: "img/proyectos/camisetas", cantidad: 2 },
+        // Cada diseño se ve como su propio archivo en la carpeta
+        archivos: ["Camiseta 1.png", "Camiseta 2.png"],
       },
       {
         titulo: "Video 2026",
