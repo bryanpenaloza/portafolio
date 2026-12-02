@@ -1,6 +1,6 @@
 // =====================================================================
 //  Celular: pantalla de inicio con la distribución del iPhone y el aspecto de Mac
-//  Cuadrícula de 4 columnas como el iPhone, con widgets (tu reel y tu Selección), "Buscar" y el dock,
+//  Cuadrícula de 4 columnas como el iPhone, con widgets (tus fotos destacadas y tus videos), "Buscar" y el dock,
 //  pero con la barra de menús, las carpetas azules, los documentos y las ventanas de Mac.
 //  El botón rojo cierra la ventana; deslizar hacia arriba desde la barrita de abajo también. En el computador nada de esto se ve (ver estilos.css, parte 11).
 // =====================================================================
@@ -51,41 +51,91 @@ function appIOS({ nombre, icono, abrir, enlace, mac }, conNombre = true) {
   return el;
 }
 
-function construirIOS() {
-  // Widget grande: tu reel, con tu nombre
-  const reel = FONDOS.find((f) => f.video);
-  const videoReel = crear("video", { muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata", poster: reel?.poster || "" });
-  videoReel.setAttribute("muted", "");
-  if (reel) videoReel.src = reel.video;
-  const etiquetaReel = crear("span", { className: "ios-widget-etiqueta" }, [crear("span", { innerHTML: ICONO_PLAY }), "Reel"]);
-  const widgetReel = crear("button", { type: "button", className: "ios-widget ios-widget-mediano", "aria-label": "Acerca de mí" }, [videoReel, etiquetaReel]);
-  widgetReel.addEventListener("click", () => abrirSobre(widgetReel));
-
-  // Widget pequeño: tus fotos favoritas, una tras otra
-  const fotos = DATOS.seleccion?.fotos || [];
-  const capas = [imagenMini(fotos[0]?.imagen || "", { loading: "eager" }), imagenMini(fotos[1]?.imagen || "", { loading: "eager" })];
-  capas[0].classList.add("visible");
-  const pieSeleccion = crear("span", { className: "ios-widget-pie", textContent: fotos[0]?.tipo || "" });
-  const widgetFotos = crear("button", { type: "button", className: "ios-widget ios-widget-chico", "aria-label": "Selección de fotos" }, [...capas, pieSeleccion]);
-  widgetFotos.addEventListener("click", () => abrirSeleccion(widgetFotos));
+// Un widget que va pasando imágenes, con un leve acercamiento (efecto Ken Burns), como los de Fotos.
+// elementos: [{ imagen, chip, titulo }]; alCambiar(i) avisa cuál se ve.
+function widgetCarrusel({ clase, elementos, cada = 4200, grande = false, etiqueta = "", alTocar }) {
+  const capas = [0, 1].map(() => crear("img", { alt: "", decoding: "async", draggable: false }));
+  const chip = crear("span", { className: "ios-widget-etiqueta" });
+  const titulo = crear("span", { className: "ios-widget-pie" });
+  const widget = crear("button", { type: "button", className: `ios-widget ${clase}`, "aria-label": etiqueta }, [...capas, chip, titulo]);
   let actual = 0;
-  setInterval(() => {
-    if (document.hidden || fotos.length < 2 || !esCelular()) return;
-    actual = (actual + 1) % fotos.length;
+  const fuente = (x) => (grande ? x.imagen : mini(x.imagen));
+  const mostrar = (i, primera = false) => {
+    actual = (i + elementos.length) % elementos.length;
+    const x = elementos[actual];
     const [visible, oculta] = capas[0].classList.contains("visible") ? capas : [capas[1], capas[0]];
-    oculta.src = mini(fotos[actual].imagen);
-    oculta.classList.add("visible");
-    visible.classList.remove("visible");
-    pieSeleccion.textContent = fotos[actual].tipo;
-  }, 3800);
+    const poner = () => {
+      oculta.classList.remove("acercar");
+      void oculta.offsetWidth;
+      oculta.classList.add("visible", "acercar");
+      visible.classList.remove("visible");
+      chip.replaceChildren(...(x.chip || []));
+      chip.hidden = !x.chip;
+      titulo.replaceChildren(...(x.titulo || []));
+    };
+    oculta.src = fuente(x);
+    if (primera || oculta.complete) poner();
+    else oculta.addEventListener("load", poner, { once: true });
+    // La siguiente se va descargando
+    new Image().src = fuente(elementos[(actual + 1) % elementos.length]);
+  };
+  widget.addEventListener("click", () => alTocar(elementos[actual], widget));
+  if (elementos.length) mostrar(0, true);
+  setInterval(() => {
+    if (!document.hidden && elementos.length > 1 && esCelular() && !document.body.classList.contains("bloqueado")) mostrar(actual + 1);
+  }, cada);
+  return widget;
+}
+
+const desordenar = (lista) => lista.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+
+function construirIOS() {
+  // Las fotos destacadas, en otro orden en cada visita. La primera es también el fondo del celular.
+  const destacadas = desordenar(DATOS.seleccion?.fotos || []);
+
+  // Widget grande "Destacados": tus fotos, con tu nombre y lo que haces. Tocarlo abre esa sesión.
+  const widgetDestacados = widgetCarrusel({
+    clase: "ios-widget-mediano",
+    etiqueta: "Fotos destacadas",
+    grande: true,
+    elementos: destacadas.map((f) => ({
+      imagen: f.imagen,
+      chip: [f.tipo],
+      titulo: [crear("strong", { textContent: DATOS.nombre }), crear("small", { textContent: "Fotografía · Video · Diseño" })],
+      proyecto: proyectoPorTitulo(f.titulo),
+      foto: f.imagen,
+    })),
+    alTocar: (x, origen) => {
+      if (!x.proyecto) return abrirSeleccion(origen);
+      abrirSesion(x.proyecto, origen, Math.max(0, fotosDe(x.proyecto.galeria).indexOf(x.foto)));
+    },
+  });
+
+  // Widget pequeño "Videos": las portadas de tus videos con su duración. Tocarlo abre ese video.
+  const videos = DATOS.proyectos.lista.filter((p) => p.videos?.length);
+  const deMarca = videos.filter((p) => !(p.salud || /salud/i.test(p.titulo)));
+  const lista = [...deMarca, ...videos.filter((p) => !deMarca.includes(p))].flatMap((p) => p.videos.map((v, i) => ({ p, v, i })));
+  const widgetVideos = widgetCarrusel({
+    clase: "ios-widget-chico",
+    etiqueta: "Videos",
+    cada: 3300,
+    elementos: lista.slice(0, 14).map(({ p, v, i }) => ({
+      imagen: v.poster,
+      chip: [crear("span", { innerHTML: ICONO_PLAY }), duracion(v.dur)],
+      titulo: [crear("strong", { textContent: `${lista.length} videos` })],
+      p,
+      i,
+    })),
+    alTocar: (x, origen) => abrirVideos(x.p, origen, x.i),
+  });
 
   const conNombre = (widget, nombre) => crear("div", { className: "ios-con-nombre" }, [widget, crear("span", { className: "ios-nombre", textContent: nombre })]);
   const buscar = crear("button", { type: "button", className: "ios-buscar" }, [crear("span", { innerHTML: svgIcono("buscar") }), "Buscar"]);
   buscar.addEventListener("click", () => abrirSpotlight());
 
   const pantalla = crear("div", { className: "ios-pantalla" }, [
-    conNombre(widgetReel, DATOS.nombre),
-    conNombre(widgetFotos, "Selección"),
+    conNombre(widgetDestacados, "Destacados"),
+    conNombre(widgetVideos, "Videos"),
     ...APPS_IOS.carpetas.map((a) => appIOS(a)),
     ...APPS_IOS.tuyo.map((a) => appIOS(a)).filter(Boolean),
     ...APPS_IOS.redes.map((a) => appIOS(a)).filter(Boolean),
@@ -99,17 +149,19 @@ function construirIOS() {
   // Retraso de la entrada (al desbloquear, las apps aparecen en cascada)
   $$(".ios-pantalla > *, .ios-buscar, .ios-dock", ios).forEach((el, i) => el.style.setProperty("--retraso", `${i * 35}ms`));
 
-  // En celular el fondo de pantalla es de color (el reel va en su widget): el video del fondo se pausa
+  // Fondo del celular: una de tus fotos. En la pantalla de bloqueo se ve nítida y al entrar
+  // se desenfoca para ser el fondo de la pantalla de inicio, como en el iPhone.
+  if (destacadas[0]) $("#fondo").append(crear("div", { className: "fondo-foto", style: `background-image: url("${destacadas[0].imagen}")` }));
+
+  // En celular no se usa el reel de fondo: el video se pausa (en el computador sigue)
   const ajustarFondo = () => {
     const v = $("#fondo .fondo-video");
     if (!v) return;
     if (esCelular()) {
       $("#fondo").classList.add("sin-video-celular");
       v.pause();
-      videoReel.play().catch(() => {});
     } else {
       $("#fondo").classList.remove("sin-video-celular");
-      videoReel.pause();
       if ($("#fondo").classList.contains("con-video") && !movimientoReducido) v.play().catch(() => {});
     }
   };

@@ -903,7 +903,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
       Cuadrícula de 4 columnas, íconos de 60 px con su nombre, widgets de 2×2 y 4×2,
       "Buscar" sobre el dock de vidrio y la barrita de inicio abajo (js/ios.js).
    ===================================================================== */
-.ios, .ios-barrita { display: none; }
+.ios, .ios-barrita, .fondo-foto { display: none; }
 @media (max-width: 700px) {
   body { overflow: hidden; }
   /* En el celular se ve la barra de menús de Mac; el escritorio y el dock de Mac se cambian por la pantalla de inicio */
@@ -940,15 +940,22 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .ios-widget { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 22px; background: #111; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.15); touch-action: manipulation; transition: transform 0.2s var(--curva); }
   .ios-widget:active { transform: scale(0.96); }
   .ios-widget-mediano { aspect-ratio: 329 / 155; }
-  .ios-widget-mediano video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
   .ios-widget-chico { aspect-ratio: 1; }
-  .ios-widget-chico img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
-  .ios-widget-chico img.visible { opacity: 1; }
-  .ios-widget-chico::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); }
+  /* Las fotos de los widgets se cruzan suavemente y se acercan un poco (efecto Ken Burns) */
+  .ios-widget img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
+  .ios-widget img.visible { opacity: 1; }
+  .ios-widget img.acercar { animation: acercar 7s ease-out both; }
+  @keyframes acercar { from { transform: scale(1.12); } }
+  .ios-widget::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.62)); }
   /* Márgenes de Apple: 16 pt para el texto, 11 pt para los elementos con fondo; esquinas concéntricas */
-  .ios-widget-pie { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; font: 600 13px/1.2 var(--ui); color: #fff; text-align: left; }
+  .ios-widget-pie { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 2px; font: 600 13px/1.2 var(--ui); color: #fff; text-align: left; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+  .ios-widget-pie strong { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .ios-widget-chico .ios-widget-pie strong { font-size: 13px; }
+  .ios-widget-pie small { font-size: 11.5px; font-weight: 500; opacity: 0.82; }
   .ios-widget-etiqueta { position: absolute; top: 11px; left: 11px; z-index: 1; display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px 0 7px; border-radius: 11px; background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.22); color: #fff; font: 600 11.5px/1 var(--ui); }
   .ios-widget-etiqueta svg { display: block; width: 9px; height: 9px; }
+  .ios-widget-etiqueta span { display: block; }
+  .ios-widget-etiqueta[hidden] { display: none; }
 
   /* "Buscar" y el dock de vidrio (Liquid Glass) */
   .ios-buscar { display: flex; align-self: center; align-items: center; gap: 6px; height: 32px; margin: 4px 0 12px; padding: 0 16px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: radial-gradient(80% 140% at calc(50% + var(--luz, 0) * 50%) 0%, rgba(255, 255, 255, 0.22), transparent 70%), rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); color: #fff; font: 500 13px/1 var(--ui); }
@@ -1129,4 +1136,27 @@ body.entrando .archivos .icono { animation: brotar 0.75s var(--resorte) both; an
 /* Movimiento reducido: sin animaciones */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =====================================================================
+   Celular: tu foto como fondo y el reloj de vidrio (como iOS 26)
+   En la pantalla de bloqueo la foto se ve nítida; al entrar se desenfoca y queda
+   como fondo de la pantalla de inicio. La hora es de vidrio: transparente con borde de luz.
+   ===================================================================== */
+@media (max-width: 700px) {
+  .fondo-foto { position: absolute; inset: 0; display: block; background: center / cover no-repeat; filter: blur(26px) brightness(0.55) saturate(1.45); transform: scale(1.18); transition: filter 1.3s cubic-bezier(0.2, 0.75, 0.2, 1), transform 1.5s cubic-bezier(0.2, 0.75, 0.2, 1); }
+  body.bloqueado #fondo.fondo { filter: none; transform: none; }
+  body.bloqueado .fondo-foto { filter: brightness(0.86) saturate(1.1); transform: scale(1.03); }
+  .bloqueo-hora { font-size: clamp(96px, 30vw, 132px); font-weight: 600; letter-spacing: -0.025em; background: none; -webkit-text-fill-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.2); -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.88); filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4)) drop-shadow(0 6px 26px rgba(0, 0, 0, 0.3)); transform: scaleY(1.14); transform-origin: 50% 0; }
+  .bloqueo-fecha { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+
+  /* En las carpetas, las categorías van en una barra de vidrio flotante abajo, como en Fotos y Música */
+  .ventana-finder .finder { position: relative; }
+  .ventana-finder .finder-lateral { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); z-index: 4; display: flex; gap: 2px; width: max-content; max-width: calc(100% - 20px); margin: 0; padding: 5px; overflow: visible; translate: -50% 0; border: 0.5px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: radial-gradient(70% 140% at calc(50% + var(--luz, 0) * 40%) 0%, rgba(255, 255, 255, 0.16), transparent 70%), rgba(36, 36, 42, 0.62); backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.4); }
+  .ventana-finder .finder-lateral button { flex-direction: column; justify-content: center; gap: 3px; width: 76px; height: 52px; padding: 0; border-radius: 999px; font-size: 10.5px; font-weight: 500; text-align: center; }
+  .ventana-finder .finder-lateral button > span:last-child { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+  .ventana-finder .finder-lateral button.activo { background: rgba(255, 255, 255, 0.14); color: var(--azul); }
+  .ventana-finder .finder-lateral .glifo { width: 22px; height: 22px; }
+  .ventana-finder .finder-lateral .glifo svg { width: 20px; height: 20px; }
+  .ventana-finder .finder-iconos { padding-bottom: 104px; }
 }
