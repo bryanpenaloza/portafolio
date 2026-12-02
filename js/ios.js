@@ -57,7 +57,8 @@ function construirIOS() {
   const videoReel = crear("video", { muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata", poster: reel?.poster || "" });
   videoReel.setAttribute("muted", "");
   if (reel) videoReel.src = reel.video;
-  const widgetReel = crear("button", { type: "button", className: "ios-widget ios-widget-mediano", "aria-label": "Acerca de mí" }, [videoReel]);
+  const etiquetaReel = crear("span", { className: "ios-widget-etiqueta" }, [crear("span", { innerHTML: ICONO_PLAY }), "Reel"]);
+  const widgetReel = crear("button", { type: "button", className: "ios-widget ios-widget-mediano", "aria-label": "Acerca de mí" }, [videoReel, etiquetaReel]);
   widgetReel.addEventListener("click", () => abrirSobre(widgetReel));
 
   // Widget pequeño: tus fotos favoritas, una tras otra
@@ -114,6 +115,21 @@ function construirIOS() {
   };
   ajustarFondo();
   addEventListener("resize", ajustarFondo);
+
+  // El reflejo del vidrio (íconos, "Buscar" y dock) sigue la inclinación del celular, como en iOS 26
+  let cuadroLuz = 0;
+  addEventListener(
+    "deviceorientation",
+    (e) => {
+      if (e.gamma == null || cuadroLuz || movimientoReducido) return;
+      cuadroLuz = requestAnimationFrame(() => {
+        cuadroLuz = 0;
+        document.documentElement.classList.add("con-giroscopio");
+        document.documentElement.style.setProperty("--luz", Math.max(-1, Math.min(1, e.gamma / 35)).toFixed(2));
+      });
+    },
+    { passive: true }
+  );
 
   // Barrita de inicio: deslizar hacia arriba desde abajo cierra la app abierta, como en el iPhone
   const barrita = crear("div", { className: "ios-barrita", "aria-hidden": "true" }, [crear("i")]);
