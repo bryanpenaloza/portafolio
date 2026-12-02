@@ -885,6 +885,8 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   /* La barra de menús cabe en una línea: sin batería ni wifi y sin partir los nombres */
   .estado-icono { display: none; }
   .menu-titulo { white-space: nowrap; }
+  /* Los íconos no quedan debajo de la isla del iPhone ni en sus esquinas redondeadas */
+  .archivos { left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
   .archivos .icono { width: 72px; gap: 3px; padding: 2px; }
   .archivos .icono-img { width: 42px; height: 36px; }
   .archivos .icono-documento .icono-img:not(.icono-foto) { width: 34px; height: 44px; margin-bottom: -2px; }
@@ -1208,4 +1210,14 @@ body.entrando .archivos .icono { animation: brotar 0.75s var(--resorte) both; an
   .boton-vertical { position: fixed; left: 10px; bottom: 12px; z-index: 8500; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 50%; background: rgba(30, 30, 36, 0.55); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); color: #fff; font: 600 0/1 var(--ui); }
   .boton-vertical span, .boton-vertical svg { display: block; width: 22px; height: 22px; }
   body.bloqueado .boton-vertical { display: none; }
+  /* Celulares angostos (iPhone SE de lado): el dock llega casi al borde, así que el botón se arrima y se achica */
+  @media (max-width: 700px) {
+    .boton-vertical { left: 5px; bottom: 10px; width: 40px; height: 40px; }
+    .boton-vertical span, .boton-vertical svg { width: 20px; height: 20px; }
+  }
+  /* Si hay espacio junto al dock (la mayoría de iPhone de lado), dice "Vertical" como el botón "Horizontal" */
+  @media (min-width: 800px) {
+    .boton-vertical { bottom: 14px; grid-auto-flow: column; gap: 6px; width: auto; height: 36px; padding: 0 14px 0 11px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+    .boton-vertical span, .boton-vertical svg { width: 17px; height: 17px; }
+  }
 }
