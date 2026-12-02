@@ -74,11 +74,13 @@ function abrirVentana({ id, titulo, contenido, ancho = 620, alto = 460, clase = 
 
   // Posición en cascada, centrada y dentro de la pantalla
   const w = Math.min(ancho, innerWidth - 32);
-  const h = Math.min(alto, innerHeight - 140);
+  // En pantallas bajitas (celular de lado) la ventana usa casi toda la altura, entre la barra de menús y el dock
+  const compacto = innerHeight < 500;
+  const h = Math.min(alto, innerHeight - (compacto ? 92 : 140));
   cascada = (cascada + 1) % 6;
   const izquierda = Math.max(16, (innerWidth - w) / 2 - 90 + cascada * 30);
   // En cascada, pero sin que la parte de abajo quede detrás del dock
-  const arriba = Math.max(32, Math.min((innerHeight - h) / 2 - 60 + cascada * 24, innerHeight - h - 92));
+  const arriba = compacto ? 30 : Math.max(32, Math.min((innerHeight - h) / 2 - 60 + cascada * 24, innerHeight - h - 92));
   Object.assign(v.style, { width: `${w}px`, height: `${h}px`, left: `${Math.min(izquierda, innerWidth - w - 16)}px`, top: `${arriba}px` });
 
   $("#ventanas").append(v);

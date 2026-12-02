@@ -875,6 +875,21 @@ body.oscuro .cc-deslizador input[type="range"] { background: linear-gradient(to 
 body:not(.oscuro) .guia-acomodo { border-color: rgba(0, 0, 0, 0.18); background: rgba(255, 255, 255, 0.3); }
 body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); background: rgba(0, 0, 0, 0.08); }
 
+/* Pantallas bajitas (celular de lado o ventana muy baja): el mismo escritorio en compacto */
+@media (max-height: 500px) and (min-width: 701px) {
+  .archivos .icono { width: 72px; gap: 3px; padding: 2px; }
+  .archivos .icono-img { width: 42px; height: 36px; }
+  .archivos .icono-documento .icono-img:not(.icono-foto) { width: 34px; height: 44px; margin-bottom: -2px; }
+  .archivos .icono-foto img { height: 38px; max-width: 56px; }
+  .archivos .icono-nombre { font-size: 9.5px; line-height: 1.25; padding: 0 3px; }
+  .dock:not(.lupa) { bottom: 6px; padding: 4px 6px; border-radius: 20px; }
+  .dock:not(.lupa) .dock-item { width: 42px; height: 42px; }
+  .dock:not(.lupa) .dock-separador { height: 30px; margin: 0 3px; }
+  .ventana { border-radius: 14px; }
+  .v-barra { height: 40px; }
+  .finder-barra, .pv-barra { height: 44px; }
+}
+
 /* =====================================================================
    9. Celular: pantalla de inicio como la del iPhone (iOS) y apps a pantalla completa.
       Cuadrícula de 4 columnas, íconos de 60 px con su nombre, widgets de 2×2 y 4×2,

@@ -78,15 +78,15 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
 
   const dock = $("#dock").getBoundingClientRect();
   const titulo = zonaTitulo(capa);
-  // En celular los íconos son un poco más angostos (ver estilos.css) y caben más
-  const celular = esCelular();
-  const anchoIcono = celular ? 86 : 98;
-  const altoIcono = celular ? 92 : 100;
+  // Pantallas bajitas (por ejemplo un celular de lado): íconos compactos para que quepan arriba y abajo de tu nombre
+  const compacto = innerHeight < 500;
+  const anchoIcono = compacto ? 70 : 98;
+  const altoIcono = compacto ? 66 : 100;
   // Zona donde pueden caer: todo el escritorio menos la franja del dock (ni a sus lados) y tu nombre
-  const minX = celular ? 4 : 14;
-  const maxX = capa.width - anchoIcono - (celular ? 4 : 14);
+  const minX = compacto ? 6 : 14;
+  const maxX = capa.width - anchoIcono - (compacto ? 6 : 14);
   const minY = 8;
-  const maxY = dock.top - capa.top - altoIcono - (celular ? 14 : 34);
+  const maxY = dock.top - capa.top - altoIcono - (compacto ? 6 : 34);
   const libre = (x, y) => !(titulo && x < titulo.right && x + anchoIcono > titulo.left && y < titulo.bottom && y + altoIcono > titulo.top);
   // Desordenados a propósito, como un escritorio de verdad: cada ícono prueba varios puntos al azar
   // (con más suerte cerca del centro) y se queda con el que esté más lejos de los demás.
@@ -101,9 +101,9 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
   orden.forEach((el) => {
     let mejor = null;
     let distancia = -1;
-    // En celular no se enciman nunca: solo valen los lugares donde el ícono cabe entero
-    const choca = (x, y) => celular && puestos.some(([px, py]) => Math.abs(x - px) < anchoIcono - 2 && Math.abs(y - py) < altoIcono - 4);
-    for (let k = 0; k < (celular ? 160 : 64); k++) {
+    // En pantallas bajitas no se enciman: solo valen los lugares donde el ícono cabe entero
+    const choca = (x, y) => compacto && puestos.some(([px, py]) => Math.abs(x - px) < anchoIcono - 2 && Math.abs(y - py) < altoIcono - 4);
+    for (let k = 0; k < (compacto ? 160 : 64); k++) {
       const x = azarX();
       const y = azarY();
       if (!libre(x, y) || choca(x, y)) continue;
@@ -111,7 +111,7 @@ function ordenarEscritorio(semilla = semillaEscritorio) {
       if (d > distancia) [mejor, distancia] = [[x, y], d];
     }
     // Demasiado encimado: mejor no mostrarlo (sigue en su carpeta)
-    el.hidden = !mejor || (!celular && distancia < 62);
+    el.hidden = !mejor || distancia < (compacto ? 50 : 62);
     if (el.hidden) return;
     puestos.push(mejor);
     el.style.left = `${Math.round(mejor[0])}px`;
