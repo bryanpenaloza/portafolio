@@ -885,6 +885,8 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   /* La barra de menús cabe en una línea: sin batería ni wifi y sin partir los nombres */
   .estado-icono { display: none; }
   .menu-titulo { white-space: nowrap; }
+  /* Celulares angostos de lado (iPhone SE): menús un poco más juntos para que el reloj quepa entero */
+  @media (max-width: 760px) { .menu-titulo { padding: 0 5px; font-size: 12.5px; } }
   /* Los íconos no quedan debajo de la isla del iPhone ni en sus esquinas redondeadas */
   .archivos { left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
   .archivos .icono { width: 72px; gap: 3px; padding: 2px; }
