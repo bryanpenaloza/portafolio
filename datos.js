@@ -184,7 +184,7 @@ const DATOS = {
       {
         titulo: "Portadas de reels",
         categoria: "Diseño gráfico",
-        tipo: "Portadas",
+        tipo: "Redes sociales",
         anio: "2026",
         descripcion: "Portadas para reels y casos de pacientes.",
         portada: "img/proyectos/portadas-casos/001.webp",
@@ -208,7 +208,7 @@ const DATOS = {
       {
         titulo: "UTP · Campañas",
         categoria: "Diseño gráfico",
-        tipo: "Campañas",
+        tipo: "Redes sociales",
         anio: "2026",
         descripcion: "Piezas para campañas de la Universidad Tecnológica de Pereira: donaciones, brigada de salud y eventos.",
         portada: "img/proyectos/utp/001.webp",
