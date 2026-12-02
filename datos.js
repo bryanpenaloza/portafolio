@@ -302,8 +302,6 @@ const DATOS = {
           { titulo: "Saint & Co Legal · Presentación de servicios", archivo: "Presentación de servicios de Saint co Legal.mov", video: "videos/videos-marca/03.mp4", poster: "img/proyectos/videos-marca/003.webp", dur: 55 },
           { titulo: "MADBOX", archivo: "MADBOX.mov", video: "videos/videos-marca/04.mp4", poster: "img/proyectos/videos-marca/004.webp", dur: 65 },
           { titulo: "Editorial en la ciudad", archivo: "stmp4.mp4", video: "videos/videos-marca/05.mp4", poster: "img/proyectos/videos-marca/005.webp", dur: 5 },
-          { titulo: "Kilombo · Pasarela (clip)", archivo: "Compound Clip 1 Render.mov Render.mov", video: "videos/videos-marca/06.mp4", poster: "img/proyectos/videos-marca/006.webp", dur: 6 },
-          { titulo: "Kilombo · Pasarela (clip 2)", archivo: "Compound Clip 1 Render.mov", video: "videos/videos-marca/07.mp4", poster: "img/proyectos/videos-marca/007.webp", dur: 3 },
         ],
         escritorio: false, // no aparece suelto en el escritorio (sí en el Finder y en el buscador)
       },
