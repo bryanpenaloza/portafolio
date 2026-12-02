@@ -544,6 +544,10 @@ body .ventana .luz:disabled { background: #d4d4d8; }
 .icono-info { margin-top: -4px; font-size: 11px; line-height: 1.2; color: var(--azul); }
 .archivos .icono-info { display: none; }
 
+/* Dentro de las carpetas, las fotos y diseños se ven solo con su miniatura, sin nombre
+   (el nombre aparece al abrirlos y en "Obtener información") */
+.finder-iconos .icono:has(.icono-foto) .icono-nombre { display: none; }
+
 /* Videos en el Finder: solo la miniatura del video, con su duración (sin nombre) */
 .icono-video .icono-nombre { display: none; }
 .icono-video .icono-foto { position: relative; }
