@@ -970,7 +970,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   .ios-widget-etiqueta[hidden] { display: none; }
 
   /* "Buscar" y el dock de vidrio (Liquid Glass) */
-  .ios-buscar { display: flex; align-items: center; gap: 6px; height: 32px; margin: 4px 0 12px; padding: 0 16px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: radial-gradient(80% 140% at calc(50% + var(--luz, 0) * 50%) 0%, rgba(255, 255, 255, 0.22), transparent 70%), rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); color: #fff; font: 500 13px/1 var(--ui); }
+  .ios-buscar { display: flex; align-self: center; align-items: center; gap: 6px; height: 32px; margin: 4px 0 12px; padding: 0 16px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: radial-gradient(80% 140% at calc(50% + var(--luz, 0) * 50%) 0%, rgba(255, 255, 255, 0.22), transparent 70%), rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); color: #fff; font: 500 13px/1 var(--ui); }
   .ios-buscar span { display: block; width: 14px; height: 14px; }
   .ios-buscar svg { display: block; width: 100%; height: 100%; }
   .ios-dock { display: flex; justify-content: space-around; align-items: center; margin: 0 12px; padding: 14px 16px; border: 0.5px solid rgba(255, 255, 255, 0.3); border-radius: 34px; background: radial-gradient(60% 130% at calc(50% + var(--luz, 0) * 45%) 0%, rgba(255, 255, 255, 0.26), transparent 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07)); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 12px 30px rgba(0, 0, 0, 0.25); }
@@ -980,7 +980,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
 
   /* Al desbloquear, la pantalla de inicio aparece en cascada, como en el iPhone */
   body.bloqueado .ios { opacity: 0; }
-  body.entrando .ios-pantalla > *, body.entrando .ios-buscar, body.entrando .ios-girar, body.entrando .ios-dock { animation: brotar 0.7s var(--resorte) both; animation-delay: calc(var(--retraso, 0ms) + 300ms); }
+  body.entrando .ios-pantalla > *, body.entrando .ios-buscar, body.entrando .ios-dock { animation: brotar 0.7s var(--resorte) both; animation-delay: calc(var(--retraso, 0ms) + 300ms); }
 
   /* Barrita de inicio: aparece con una app abierta; deslizar hacia arriba la cierra */
   .ios-barrita { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9500; display: none; justify-content: center; height: calc(env(safe-area-inset-bottom) + 26px); padding-top: 12px; touch-action: none; }
@@ -1171,55 +1171,4 @@ body.entrando .archivos .icono { animation: brotar 0.75s var(--resorte) both; an
   .ventana-finder .finder-lateral .glifo { width: 22px; height: 22px; }
   .ventana-finder .finder-lateral .glifo svg { width: 20px; height: 20px; }
   .ventana-finder .finder-iconos { padding-bottom: 104px; }
-}
-
-/* =====================================================================
-   Girar el celular: guía animada para ponerlo en horizontal (escritorio de computador)
-   o en vertical (versión para celular), y los botones para cambiar en ambas posiciones
-   ===================================================================== */
-.girar { position: fixed; inset: 0; z-index: 100001; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 32px; background: radial-gradient(90% 55% at 15% 8%, rgba(124, 58, 237, 0.5), transparent 70%), radial-gradient(80% 60% at 95% 55%, rgba(37, 99, 235, 0.32), transparent 70%), #0b0a14; color: #fff; text-align: center; animation: aparecer-capa 0.3s ease both; transition: opacity 0.4s ease; }
-.girar.fuera { opacity: 0; pointer-events: none; }
-.girar-telefono { position: relative; flex: none; width: 62px; height: 108px; margin-bottom: 26px; border: 3px solid #fff; border-radius: 16px; animation: a-horizontal 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-.girar.hacia-vertical .girar-telefono { animation-name: a-vertical; }
-.girar-telefono span { position: absolute; left: 50%; bottom: 7px; width: 16px; height: 3px; translate: -50% 0; border-radius: 2px; background: rgba(255, 255, 255, 0.7); }
-.girar-telefono::before { content: ""; position: absolute; inset: 6px; border-radius: 10px; background: linear-gradient(150deg, rgba(167, 139, 250, 0.7), rgba(59, 130, 246, 0.45)); }
-@keyframes a-horizontal { 0%, 18% { transform: rotate(0deg); } 50%, 72% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
-@keyframes a-vertical { 0%, 18% { transform: rotate(-90deg); } 50%, 72% { transform: rotate(0deg); } 100% { transform: rotate(-90deg); } }
-.girar h2 { margin: 0; font: 700 26px/1.2 var(--ui); letter-spacing: -0.02em; }
-.girar p { max-width: 300px; margin: 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.75); }
-.girar-boton { margin-top: 18px; padding: 11px 20px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: rgba(255, 255, 255, 0.9); font: 500 14px/1 var(--ui); }
-/* En una pantalla bajita (celular de lado) todo más compacto */
-@media (max-height: 500px) {
-  .girar { gap: 8px; }
-  .girar-telefono { width: 44px; height: 78px; margin-bottom: 18px; border-radius: 12px; }
-  .girar-telefono::before { inset: 5px; border-radius: 7px; }
-  .girar h2 { font-size: 22px; }
-  .girar-boton { margin-top: 10px; }
-}
-
-/* De pie: "Buscar" y "Horizontal" en la misma fila, sobre el dock (solo en pantallas táctiles) */
-.ios-acciones { display: flex; justify-content: center; gap: 8px; }
-.ios-girar { display: none; }
-@media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
-  .ios-girar { display: flex; align-items: center; gap: 6px; height: 32px; margin: 4px 0 12px; padding: 0 14px 0 11px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: radial-gradient(80% 140% at calc(50% + var(--luz, 0) * 50%) 0%, rgba(255, 255, 255, 0.22), transparent 70%), rgba(255, 255, 255, 0.12); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35); color: #fff; font: 500 13px/1 var(--ui); }
-  .ios-girar span, .ios-girar svg { display: block; width: 16px; height: 16px; }
-  .ios-girar:active { transform: scale(0.95); }
-}
-
-/* De lado: botón redondo abajo a la izquierda, junto al dock, para no tapar archivos */
-.boton-vertical { display: none; }
-@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .boton-vertical { position: fixed; left: 10px; bottom: 12px; z-index: 8500; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 50%; background: rgba(30, 30, 36, 0.55); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); color: #fff; font: 600 0/1 var(--ui); }
-  .boton-vertical span, .boton-vertical svg { display: block; width: 22px; height: 22px; }
-  body.bloqueado .boton-vertical { display: none; }
-  /* Celulares angostos (iPhone SE de lado): el dock llega casi al borde, así que el botón se arrima y se achica */
-  @media (max-width: 700px) {
-    .boton-vertical { left: 5px; bottom: 10px; width: 40px; height: 40px; }
-    .boton-vertical span, .boton-vertical svg { width: 20px; height: 20px; }
-  }
-  /* Si hay espacio junto al dock (la mayoría de iPhone de lado), dice "Vertical" como el botón "Horizontal" */
-  @media (min-width: 800px) {
-    .boton-vertical { bottom: 14px; grid-auto-flow: column; gap: 6px; width: auto; height: 36px; padding: 0 14px 0 11px; border-radius: 999px; font-size: 13px; font-weight: 500; }
-    .boton-vertical span, .boton-vertical svg { width: 17px; height: 17px; }
-  }
 }
