@@ -880,7 +880,7 @@ body:not(.oscuro) .guia-acomodo { border-color: rgba(0, 0, 0, 0.18); background:
 body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); background: rgba(0, 0, 0, 0.08); }
 
 /* Pantallas bajitas (celular de lado o ventana muy baja): el mismo escritorio en compacto */
-@media (max-height: 500px) and (min-width: 701px) {
+@media (max-height: 500px) and (orientation: landscape) {
   .archivos .icono { width: 72px; gap: 3px; padding: 2px; }
   .archivos .icono-img { width: 42px; height: 36px; }
   .archivos .icono-documento .icono-img:not(.icono-foto) { width: 34px; height: 44px; margin-bottom: -2px; }
@@ -904,7 +904,7 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
       "Buscar" sobre el dock de vidrio y la barrita de inicio abajo (js/ios.js).
    ===================================================================== */
 .ios, .ios-barrita, .fondo-foto { display: none; }
-@media (max-width: 700px) {
+@media (max-width: 700px) and (orientation: portrait) {
   body { overflow: hidden; }
   /* En el celular se ve la barra de menús de Mac; el escritorio y el dock de Mac se cambian por la pantalla de inicio */
   .escritorio, .dock { display: none !important; }
@@ -1129,7 +1129,7 @@ body.entrando .archivos .icono { animation: brotar 0.75s var(--resorte) both; an
 @keyframes irse-arriba { to { opacity: 0; transform: translateY(-34px) scale(0.97); filter: blur(8px); } }
 @keyframes irse-abajo { to { opacity: 0; transform: translateY(26px) scale(0.96); filter: blur(6px); } }
 
-@media (max-width: 700px) {
+@media (max-width: 700px) and (orientation: portrait) {
   .bloqueo { padding: max(9vh, 48px) 20px max(7vh, 36px); }
   .bloqueo-fecha { font-size: 17px; }
   .bloqueo-hora { font-size: clamp(84px, 24vw, 120px); }
@@ -1145,7 +1145,7 @@ body.entrando .archivos .icono { animation: brotar 0.75s var(--resorte) both; an
    En la pantalla de bloqueo la foto se ve nítida; al entrar se desenfoca y queda
    como fondo de la pantalla de inicio. La hora es de vidrio: transparente con borde de luz.
    ===================================================================== */
-@media (max-width: 700px) {
+@media (max-width: 700px) and (orientation: portrait) {
   .fondo-foto { position: absolute; inset: 0; display: block; background: center / cover no-repeat; filter: blur(26px) brightness(0.55) saturate(1.45); transform: scale(1.18); transition: filter 1.3s cubic-bezier(0.2, 0.75, 0.2, 1), transform 1.5s cubic-bezier(0.2, 0.75, 0.2, 1); }
   body.bloqueado #fondo.fondo { filter: none; transform: none; }
   body.bloqueado .fondo-foto { filter: brightness(0.86) saturate(1.1); transform: scale(1.03); }
@@ -1161,4 +1161,25 @@ body.entrando .archivos .icono { animation: brotar 0.75s var(--resorte) both; an
   .ventana-finder .finder-lateral .glifo { width: 22px; height: 22px; }
   .ventana-finder .finder-lateral .glifo svg { width: 20px; height: 20px; }
   .ventana-finder .finder-iconos { padding-bottom: 104px; }
+}
+
+/* =====================================================================
+   Girar el celular: al entrar en vertical se invita a ponerlo en horizontal
+   (para ver el escritorio como fue diseñado); de lado hay un botón para la versión vertical
+   ===================================================================== */
+.girar { position: fixed; inset: 0; z-index: 100001; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; background: radial-gradient(90% 55% at 15% 8%, rgba(124, 58, 237, 0.5), transparent 70%), radial-gradient(80% 60% at 95% 55%, rgba(37, 99, 235, 0.32), transparent 70%), #0b0a14; color: #fff; text-align: center; transition: opacity 0.4s ease; }
+.girar.fuera { opacity: 0; pointer-events: none; }
+.girar-telefono { position: relative; width: 62px; height: 108px; margin-bottom: 26px; border: 3px solid #fff; border-radius: 16px; animation: girar-celular 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.girar-telefono span { position: absolute; left: 50%; bottom: 7px; width: 16px; height: 3px; translate: -50% 0; border-radius: 2px; background: rgba(255, 255, 255, 0.7); }
+.girar-telefono::before { content: ""; position: absolute; inset: 6px; border-radius: 10px; background: linear-gradient(150deg, rgba(167, 139, 250, 0.7), rgba(59, 130, 246, 0.45)); }
+@keyframes girar-celular { 0%, 18% { transform: rotate(0deg); } 50%, 72% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+.girar h2 { margin: 0; font: 700 26px/1.2 var(--ui); letter-spacing: -0.02em; }
+.girar p { max-width: 290px; margin: 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.75); }
+.girar-vertical { margin-top: 22px; padding: 11px 20px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: rgba(255, 255, 255, 0.9); font: 500 14px/1 var(--ui); }
+
+.boton-vertical { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .boton-vertical { position: fixed; top: 32px; right: 10px; z-index: 8500; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 9px; border: 0.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: rgba(30, 30, 36, 0.55); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); color: #fff; font: 600 12px/1 var(--ui); }
+  .boton-vertical span, .boton-vertical svg { display: block; width: 18px; height: 18px; }
+  body.bloqueado .boton-vertical { display: none; }
 }

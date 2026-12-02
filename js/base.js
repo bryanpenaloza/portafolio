@@ -8,7 +8,10 @@ const $ = (selector, raiz = document) => raiz.querySelector(selector);
 const $$ = (selector, raiz = document) => [...raiz.querySelectorAll(selector)];
 const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const conMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
-const esCelular = () => innerWidth <= 700;
+// "Celular" es la vista vertical angosta (pantalla de inicio estilo iPhone). Con el celular de lado se ve el escritorio.
+const esCelular = () => innerWidth <= 700 && innerHeight > innerWidth;
+// Un teléfono (táctil y de pantalla pequeña), esté vertical u horizontal
+const esTelefono = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
 
 // =====================================================================
 //  Utilidades
