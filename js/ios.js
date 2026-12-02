@@ -122,7 +122,7 @@ function construirIOS() {
     elementos: lista.slice(0, 14).map(({ p, v, i }) => ({
       imagen: v.poster,
       chip: [crear("span", { innerHTML: ICONO_PLAY }), duracion(v.dur)],
-      titulo: [crear("strong", { textContent: `${lista.length} videos` })],
+      titulo: [crear("strong", { textContent: `${videosSueltos().length} videos` })],
       p,
       i,
     })),
