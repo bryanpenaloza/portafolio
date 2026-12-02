@@ -142,13 +142,13 @@ function construirIOS() {
   ]);
   const ios = crear("div", { className: "ios", id: "ios" }, [
     pantalla,
-    buscar,
+    // "Buscar" y, en el celular, el botón para verlo en horizontal
+    crear("div", { className: "ios-acciones" }, [buscar, botonesGirar()]),
     crear("nav", { className: "ios-dock", "aria-label": "Dock" }, APPS_IOS.dock.map((a) => appIOS(a, false)).filter(Boolean)),
   ]);
   document.body.insertBefore(ios, $("#ventanas"));
-  botonVertical();
   // Retraso de la entrada (al desbloquear, las apps aparecen en cascada)
-  $$(".ios-pantalla > *, .ios-buscar, .ios-dock", ios).forEach((el, i) => el.style.setProperty("--retraso", `${i * 35}ms`));
+  $$(".ios-pantalla > *, .ios-buscar, .ios-girar, .ios-dock", ios).forEach((el, i) => el.style.setProperty("--retraso", `${i * 35}ms`));
 
   // Fondo del celular: una de tus fotos. En la pantalla de bloqueo se ve nítida y al entrar
   // se desenfoca para ser el fondo de la pantalla de inicio, como en el iPhone.
@@ -201,46 +201,82 @@ function construirIOS() {
 
 // ---------- Girar el celular ----------
 const ICONO_GIRAR = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M3 9.5a9 9 0 0 1 3-5.5M3 4v5.5h5.5"/></svg>`;
+const enHorizontal = () => innerWidth > innerHeight;
 
-// Al entrar desde un teléfono vertical: pantalla que invita a girarlo para ver el escritorio
-// como fue diseñado (para computador). Apenas lo giran, sigue el arranque. También se puede
-// seguir en vertical (con el diseño para celular); esa elección se recuerda durante la visita.
+// Pantalla que guía para girar el celular, con un celular animado que gira hacia donde hay que ponerlo.
+// hacia: "horizontal" (para ver el escritorio de computador) o "vertical" (para la versión de celular).
+// Se cierra sola apenas giran el celular; el botón de abajo la cierra sin girar.
+function pantallaGirar(hacia, { boton = "Cancelar", alTerminar = () => {}, alBoton = () => {} } = {}) {
+  $(".girar")?.remove();
+  const textoBoton = crear("button", { type: "button", className: "girar-boton" }, [boton]);
+  const capa = crear("div", { className: `girar hacia-${hacia}`, role: "dialog", "aria-modal": "true", "aria-label": "Gira tu celular" }, [
+    crear("div", { className: "girar-telefono", "aria-hidden": "true" }, [crear("span")]),
+    crear("h2", { textContent: "Gira tu celular" }),
+    crear("p", {
+      textContent:
+        hacia === "horizontal"
+          ? "Mi portafolio es un escritorio de computador. Ponlo en horizontal para verlo como fue diseñado."
+          : "Ponlo en vertical para ver la versión para celular.",
+    }),
+    textoBoton,
+  ]);
+  document.body.append(capa);
+  let hecho = false;
+  const cerrar = (porBoton) => {
+    if (hecho) return;
+    hecho = true;
+    removeEventListener("resize", revisar);
+    capa.classList.add("fuera");
+    setTimeout(() => capa.remove(), 450);
+    (porBoton ? alBoton : alTerminar)();
+  };
+  const revisar = () => (hacia === "horizontal") === enHorizontal() && cerrar(false);
+  addEventListener("resize", revisar);
+  textoBoton.addEventListener("click", () => cerrar(true));
+  return capa;
+}
+
+// Intenta girar la pantalla solo (Android lo permite en pantalla completa). Si no se puede, muestra la guía.
+async function girarCelular(hacia) {
+  if ((hacia === "horizontal") === enHorizontal()) return;
+  try {
+    if (!screen.orientation?.lock || !document.documentElement.requestFullscreen) throw 0;
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+    await screen.orientation.lock(hacia === "horizontal" ? "landscape" : "portrait");
+  } catch {
+    if (document.fullscreenElement && !screen.orientation?.type?.startsWith(hacia === "horizontal" ? "landscape" : "portrait")) document.exitFullscreen?.().catch(() => {});
+    pantallaGirar(hacia);
+  }
+}
+
+// Al entrar desde un teléfono vertical: se invita a girarlo para ver el escritorio como fue diseñado.
+// Apenas lo giran, sigue el arranque. "Seguir en vertical" muestra el diseño para celular
+// (esa elección se recuerda durante la visita).
 function pedirHorizontal(alSeguir) {
   let vertical = false;
   try {
     vertical = sessionStorage.getItem("vista-vertical") === "1";
   } catch {}
-  if (!esTelefono() || innerWidth > innerHeight || vertical) return alSeguir();
-  const seguir = crear("button", { type: "button", className: "girar-vertical" }, ["Seguir en vertical"]);
-  const capa = crear("div", { className: "girar", role: "dialog", "aria-modal": "true", "aria-label": "Gira tu celular" }, [
-    crear("div", { className: "girar-telefono", "aria-hidden": "true" }, [crear("span")]),
-    crear("h2", { textContent: "Gira tu celular" }),
-    crear("p", { textContent: "Mi portafolio es un escritorio de computador. Ponlo en horizontal para verlo como fue diseñado." }),
-    seguir,
-  ]);
-  document.body.append(capa);
-  let hecho = false;
-  const listo = (enVertical) => {
-    if (hecho) return;
-    hecho = true;
-    removeEventListener("resize", revisar);
-    if (enVertical) {
+  if (!esTelefono() || enHorizontal() || vertical) return alSeguir();
+  pantallaGirar("horizontal", {
+    boton: "Seguir en vertical",
+    alTerminar: alSeguir,
+    alBoton: () => {
       try {
         sessionStorage.setItem("vista-vertical", "1");
       } catch {}
-    }
-    capa.classList.add("fuera");
-    setTimeout(() => capa.remove(), 450);
-    alSeguir();
-  };
-  const revisar = () => innerWidth > innerHeight && listo(false);
-  addEventListener("resize", revisar);
-  seguir.addEventListener("click", () => listo(true));
+      alSeguir();
+    },
+  });
 }
 
-// Con el celular de lado (escritorio de computador): un botoncito para ver la versión vertical
-function botonVertical() {
-  const b = crear("button", { type: "button", className: "boton-vertical", "aria-label": "Ver la versión vertical para celular" }, [crear("span", { innerHTML: ICONO_GIRAR }), "Vertical"]);
-  b.addEventListener("click", () => aviso("Gira el celular a vertical para ver la versión para celular", { titulo: "Versión vertical", icono: "finder", duracion: 4000 }));
-  document.body.append(b);
+// Botón para cambiar de orientación, en las dos posiciones del celular:
+// de pie (pantalla de inicio) → "Horizontal"; de lado (escritorio de computador) → "Vertical".
+function botonesGirar() {
+  const horizontal = crear("button", { type: "button", className: "ios-girar", "aria-label": "Ver en horizontal, como computador" }, [crear("span", { innerHTML: ICONO_GIRAR }), "Horizontal"]);
+  horizontal.addEventListener("click", () => girarCelular("horizontal"));
+  const vertical = crear("button", { type: "button", className: "boton-vertical", "aria-label": "Ver en vertical, versión para celular" }, [crear("span", { innerHTML: ICONO_GIRAR }), "Vertical"]);
+  vertical.addEventListener("click", () => girarCelular("vertical"));
+  document.body.append(vertical);
+  return horizontal;
 }
