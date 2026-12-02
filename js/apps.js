@@ -247,7 +247,8 @@ function abrirSobre(origen) {
   const frase = conEnfasis(crear("p", { className: "sm-frase" }), s.frase);
   frase.append(" ", s.continuacion);
   const carpetasRedes = DATOS.contacto.redes.filter((r) => r.url).map((r) => {
-    const icono = ICONOS_ORIGINALES[r.nombre.toLowerCase()] ? r.nombre.toLowerCase() : "carpeta";
+    const n = r.nombre.toLowerCase();
+    const icono = ICONOS_ORIGINALES[n] || ICONOS[n] ? n : "carpeta";
     return crear("a", { className: "sm-carpeta sm-red", href: r.url, target: "_blank", rel: "noopener" }, [crear("span", { className: "icono-img", innerHTML: svgIcono(icono) }), crear("span", { textContent: r.nombre })]);
   });
   if (DATOS.contacto.cv) {
