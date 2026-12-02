@@ -221,32 +221,31 @@ function pantallaGirar(hacia, { boton = "Cancelar", alTerminar = () => {}, alBot
     textoBoton,
   ]);
   document.body.append(capa);
+  // Se cierra apenas el celular queda en la posición pedida. Como algunos celulares avisan tarde
+  // al girar, se escucha el cambio de tamaño y el de orientación, y además se revisa cada 300 ms.
   let hecho = false;
+  const orientacion = matchMedia("(orientation: landscape)");
+  const revisar = () => (hacia === "horizontal") === enHorizontal() && cerrar(false);
+  const reloj = setInterval(revisar, 300);
   const cerrar = (porBoton) => {
     if (hecho) return;
     hecho = true;
+    clearInterval(reloj);
     removeEventListener("resize", revisar);
+    orientacion.removeEventListener?.("change", revisar);
     capa.classList.add("fuera");
     setTimeout(() => capa.remove(), 450);
     (porBoton ? alBoton : alTerminar)();
   };
-  const revisar = () => (hacia === "horizontal") === enHorizontal() && cerrar(false);
   addEventListener("resize", revisar);
+  orientacion.addEventListener?.("change", revisar);
   textoBoton.addEventListener("click", () => cerrar(true));
   return capa;
 }
 
-// Intenta girar la pantalla solo (Android lo permite en pantalla completa). Si no se puede, muestra la guía.
-async function girarCelular(hacia) {
-  if ((hacia === "horizontal") === enHorizontal()) return;
-  try {
-    if (!screen.orientation?.lock || !document.documentElement.requestFullscreen) throw 0;
-    if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: "hide" });
-    await screen.orientation.lock(hacia === "horizontal" ? "landscape" : "portrait");
-  } catch {
-    if (document.fullscreenElement && !screen.orientation?.type?.startsWith(hacia === "horizontal" ? "landscape" : "portrait")) document.exitFullscreen?.().catch(() => {});
-    pantallaGirar(hacia);
-  }
+// Muestra la guía para girar el celular hacia donde se pide (si ya está así, no hace nada)
+function girarCelular(hacia) {
+  if ((hacia === "horizontal") !== enHorizontal()) pantallaGirar(hacia);
 }
 
 // Al entrar desde un teléfono vertical: se invita a girarlo para ver el escritorio como fue diseñado.

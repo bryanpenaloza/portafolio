@@ -125,7 +125,8 @@ em { font-style: italic; color: var(--acento); }
 @media (orientation: portrait) { .fondo-video { object-fit: contain; } }
 /* Con el dedo, las ventanas se mueven desde sus barras */
 .v-barra, .finder-barra, .pv-barra, .sitio-barra { touch-action: none; }
-.fondo.con-video .mancha { opacity: 0; }
+/* Con el video de fondo las manchas no se ven: se pausan para no gastar batería */
+.fondo.con-video .mancha { opacity: 0; animation-play-state: paused; }
 /* Viñeta suave para que se lean los nombres de los archivos */
 .fondo::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0; background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.5)); transition: opacity 1s ease; }
 .fondo.con-video::before { opacity: 1; }
@@ -918,6 +919,8 @@ body:not(.oscuro) .marco-seleccion { border-color: rgba(0, 0, 0, 0.28); backgrou
   /* Fondo de pantalla de color, con el morado de tu marca (el reel va en su widget) */
   .fondo { background: radial-gradient(90% 55% at 15% 8%, rgba(124, 58, 237, 0.55), transparent 70%), radial-gradient(80% 60% at 95% 45%, rgba(37, 99, 235, 0.38), transparent 70%), radial-gradient(90% 60% at 30% 100%, rgba(219, 39, 119, 0.32), transparent 70%), #0b0a14; }
   .fondo.sin-video-celular .fondo-video { display: none; }
+  /* En el celular de pie el fondo es tu foto: las manchas quedan tapadas, así que no se dibujan */
+  .mancha { display: none; }
 
   .ios { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 42px) 0 calc(env(safe-area-inset-bottom) + 12px); color: #fff; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   /* Medidas de las guías de Apple: en un iPhone de 375 pt el widget chico mide 155×155 y el mediano 329×155 */

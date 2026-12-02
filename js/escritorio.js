@@ -149,13 +149,16 @@ function construirEscritorio() {
   $("#escritorio").addEventListener("pointerdown", enfocarEscritorio);
   let espera;
   let anchoPrevio = innerWidth;
-  addEventListener("resize", () => {
+  const reordenar = () => {
     // En celular la barra del navegador aparece y se esconde al deslizar: eso no debe reordenar
     if (esCelular() && innerWidth === anchoPrevio) return;
     anchoPrevio = innerWidth;
     clearTimeout(espera);
     espera = setTimeout(() => ordenarEscritorio(), 120);
-  });
+  };
+  addEventListener("resize", reordenar);
+  // Al girar el celular algunos navegadores avisan tarde con "resize": también se escucha la orientación
+  matchMedia("(orientation: landscape)").addEventListener?.("change", () => setTimeout(reordenar, 60));
   cambiarFondo(fondoGuardado(), true);
 }
 
