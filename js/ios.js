@@ -107,13 +107,16 @@ function construirIOS() {
 
   // Widget pequeño "Videos": las portadas de tus videos con su duración. Tocarlo abre ese video.
   const videos = DATOS.proyectos.lista.filter((p) => p.videos?.length);
-  const deMarca = videos.filter((p) => !(p.salud || /salud/i.test(p.titulo)));
-  const lista = [...deMarca, ...videos.filter((p) => !deMarca.includes(p))].flatMap((p) => p.videos.map((v, i) => ({ p, v, i })));
+  // Variados: en cada visita se barajan y se van turnando los proyectos (marca, UTP, salud, marca…)
+  const desordenar = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+  const grupos = desordenar(videos).map((p) => desordenar(p.videos.map((v, i) => ({ p, v, i }))));
+  const lista = [];
+  while (grupos.some((g) => g.length)) grupos.forEach((g) => g.length && lista.push(g.shift()));
   const widgetVideos = widgetCarrusel({
     clase: "ios-widget-chico",
     etiqueta: "Videos",
     cada: 3300,
-    elementos: lista.slice(0, 14).map(({ p, v, i }) => ({
+    elementos: lista.map(({ p, v, i }) => ({
       imagen: v.poster,
       chip: [crear("span", { innerHTML: ICONO_PLAY }), duracion(v.dur)],
       titulo: [crear("strong", { textContent: `${videosSueltos().length} videos` })],
