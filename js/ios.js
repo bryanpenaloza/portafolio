@@ -1,6 +1,6 @@
 // =====================================================================
 //  Celular: pantalla de inicio con la distribución del iPhone y el aspecto de Mac
-//  Cuadrícula de 4 columnas como el iPhone, con widgets (tus fotos destacadas y tus videos), "Buscar" y el dock,
+//  Cuadrícula de 4 columnas como el iPhone, con widgets (tu reel y tus videos), "Buscar" y el dock,
 //  pero con la barra de menús, las carpetas azules, los documentos y las ventanas de Mac.
 //  El botón rojo cierra la ventana; deslizar hacia arriba desde la barrita de abajo también. En el computador nada de esto se ve (ver estilos.css, parte 11).
 // =====================================================================
@@ -87,29 +87,23 @@ function widgetCarrusel({ clase, elementos, cada = 4200, grande = false, etiquet
   return widget;
 }
 
-const desordenar = (lista) => lista.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
-
 function construirIOS() {
-  // Las fotos destacadas, en otro orden en cada visita. La primera es también el fondo del celular.
-  const destacadas = desordenar(DATOS.seleccion?.fotos || []);
-
-  // Widget grande "Destacados": tus fotos, con tu nombre y lo que haces. Tocarlo abre esa sesión.
-  const widgetDestacados = widgetCarrusel({
-    clase: "ios-widget-mediano",
-    etiqueta: "Fotos destacadas",
-    grande: true,
-    elementos: destacadas.map((f) => ({
-      imagen: f.imagen,
-      chip: [f.tipo],
-      titulo: [crear("strong", { textContent: DATOS.nombre }), crear("small", { textContent: "Fotografía · Video · Diseño" })],
-      proyecto: proyectoPorTitulo(f.titulo),
-      foto: f.imagen,
-    })),
-    alTocar: (x, origen) => {
-      if (!x.proyecto) return abrirSeleccion(origen);
-      abrirSesion(x.proyecto, origen, Math.max(0, fotosDe(x.proyecto.galeria).indexOf(x.foto)));
-    },
-  });
+  // Widget grande: tu reel (el video con tu nombre), sin sonido y en bucle. Tocarlo abre tus destacados.
+  const reel = crear("video", { muted: true, loop: true, playsInline: true, preload: "metadata", poster: "img/reel-fondo.webp", src: "videos/reel.mp4" });
+  reel.setAttribute("muted", "");
+  reel.setAttribute("aria-hidden", "true");
+  const widgetReel = crear("button", { type: "button", className: "ios-widget ios-widget-mediano ios-widget-reel", "aria-label": `${DATOS.nombre} · ${DATOS.hero?.etiqueta || "Artista visual"}` }, [reel]);
+  widgetReel.addEventListener("click", () => abrirSeleccion(widgetReel));
+  // Solo se reproduce en el celular, con la pantalla desbloqueada y la pestaña a la vista
+  const ajustarReel = () => {
+    const ver = esCelular() && !document.hidden && !movimientoReducido && !document.body.classList.contains("bloqueado");
+    if (ver) reel.play().catch(() => {});
+    else reel.pause();
+  };
+  addEventListener("resize", ajustarReel);
+  document.addEventListener("visibilitychange", ajustarReel);
+  new MutationObserver(ajustarReel).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  ajustarReel();
 
   // Widget pequeño "Videos": las portadas de tus videos con su duración. Tocarlo abre ese video.
   const videos = DATOS.proyectos.lista.filter((p) => p.videos?.length);
@@ -134,7 +128,7 @@ function construirIOS() {
   buscar.addEventListener("click", () => abrirSpotlight());
 
   const pantalla = crear("div", { className: "ios-pantalla" }, [
-    conNombre(widgetDestacados, "Destacados"),
+    conNombre(widgetReel, "Destacados"),
     conNombre(widgetVideos, "Videos"),
     ...APPS_IOS.carpetas.map((a) => appIOS(a)),
     ...APPS_IOS.tuyo.map((a) => appIOS(a)).filter(Boolean),
@@ -149,9 +143,9 @@ function construirIOS() {
   // Retraso de la entrada (al desbloquear, las apps aparecen en cascada)
   $$(".ios-pantalla > *, .ios-buscar, .ios-dock", ios).forEach((el, i) => el.style.setProperty("--retraso", `${i * 35}ms`));
 
-  // Fondo del celular: una de tus fotos. En la pantalla de bloqueo se ve nítida y al entrar
+  // Fondo del celular (DATOS.fondoCelular). En la pantalla de bloqueo se ve nítido y al entrar
   // se desenfoca para ser el fondo de la pantalla de inicio, como en el iPhone.
-  if (destacadas[0]) $("#fondo").append(crear("div", { className: "fondo-foto", style: `background-image: url("${destacadas[0].imagen}")` }));
+  if (DATOS.fondoCelular) $("#fondo").append(crear("div", { className: "fondo-foto", style: `background-image: url("${DATOS.fondoCelular}"); background-position: 72% 50%` }));
 
   // En celular no se usa el reel de fondo: el video se pausa (en el computador sigue)
   const ajustarFondo = () => {

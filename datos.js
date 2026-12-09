@@ -13,6 +13,7 @@
 const DATOS = {
   nombre: "Bryan Peñaloza",
   rol: "Artista visual · Fotografía · Diseño · Edición",
+  fondoCelular: "img/fondo-celular.webp", // fondo de pantalla en el celular (bloqueo e inicio)
 
   // ---------- Tu foto (pantalla de bloqueo, "Sobre mí" y "Acerca de") ----------
   hero: {
