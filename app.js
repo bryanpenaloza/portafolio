@@ -93,10 +93,10 @@ if($('.ruta')){const RU={d:['0 0 1280 1560','M1330 0C1160 20 1040 60 960 150C880
  poner();addEventListener('resize',poner)}
 
 /* clientes: lista + baraja. Los datos están en clientes.js */
-if($('.mesa2')&&window.CLIENTES){const C=CLIENTES,N=C.length,li=$('.lista'),mz=$('.mazo'),gi=[0,4,-5,3,-3.5,6,-6,4.5];
+if($('.mesa2')&&window.CLIENTES){const C=CLIENTES,N=C.length,li=$('.lista'),mz=$('.mazo'),gi=[0,4,-5,3,-3.5,6,-6,4.5,-4,3,-5,4];
  const e=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- li.innerHTML=C.map((c,i)=>`<button role="tab" data-i="${i}"><span>${e(c.nombre)}</span></button>`).join('');
- mz.innerHTML=C.map(c=>`<article class="carta2${c.comentario?' con':''}"><img src="img/${e(c.foto)}.webp" alt="Trabajo para ${e(c.nombre)}" loading="lazy"><div class="cu"><div class="ca"><h3>${e(c.nombre)}</h3><small>${e(c.que)}</small></div>${c.comentario?`<blockquote>«${e(c.comentario)}»<cite>${e(c.firma)}</cite></blockquote>`:`<p>${e(c.texto)}</p>`}<div class="et">${c.etiquetas.map(t=>`<i>${e(t)}</i>`).join('')}<a href="${e(c.enlace)}">Ver trabajo</a></div></div></article>`).join('');
+ li.innerHTML=C.map((c,i)=>`<button role="tab" data-i="${i}"><span>${e(c.nombre)}</span></button>`).join('')+'<p class="ymm">Y muchos más</p>';
+ mz.innerHTML=C.map(c=>`<article class="carta2${c.comentario?' con':''}"><img src="img/${e(c.foto)}.webp" alt="Trabajo para ${e(c.nombre)}" loading="lazy"><div class="cu"><div class="ca"><h3>${e(c.nombre)}</h3><small>${e(c.que)}</small></div>${c.comentario?`<blockquote>«${e(c.comentario)}»<cite>${e(c.firma)}</cite></blockquote>`:`<p>${e(c.texto)}</p>`}<div class="et">${c.etiquetas.map(t=>`<i>${e(t)}</i>`).join('')}${c.enlace?`${c.enlace?`<a href="${e(c.enlace)}">Ver trabajo</a>`:''}`:''}</div></div></article>`).join('');
  const bo=$$('button',li),ca=$$('.carta2'),nu=$('.pasos2 span'),D=quieto?.01:.42;let or=C.map((_,i)=>i),oc=false,cola=null;
  const pinta=()=>{or.forEach((c,p)=>{ca[c].style.zIndex=N-p;ca[c].inert=p>0;gsap.to(ca[c],{rotation:p?gi[p]:0,scale:p>3?.92:1-p*.02,autoAlpha:p>3?0:1,duration:D,overwrite:'auto'})});bo.forEach((b,i)=>{const on=i==or[0];b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});nu.textContent=`${or[0]+1} de ${N}`};
  ca.forEach((c,i)=>gsap.set(c,{rotation:gi[i]}));pinta();

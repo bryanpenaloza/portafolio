@@ -2,12 +2,13 @@
    Para poner un comentario real: escribe el texto en "comentario" y quién lo dijo en "firma".
    Mientras esté vacío, la tarjeta muestra el trabajo y no aparece ninguna cita. */
 window.CLIENTES=[
-{nombre:"Ortocentro",que:"Clínica de ortodoncia",foto:"g-ortocentro",texto:"Retratos del equipo completo, en su propia clínica.",etiquetas:["Fotografía","Retrato corporativo"],enlace:"fotografia.html#equipo-ortocentro",comentario:"",firma:""},
-{nombre:"Moya Ortodoncia",que:"Clínica de ortodoncia",foto:"g-moya",texto:"Historias, publicaciones y avisos para que sus redes hablen con una sola voz.",etiquetas:["Redes sociales","Reels"],enlace:"diseno.html#redes-medico",comentario:"",firma:""},
-{nombre:"UTP",que:"Universidad Tecnológica de Pereira",foto:"g-utp",texto:"Piezas y videos para donaciones de Navidad, la brigada de salud y eventos.",etiquetas:["Campañas","Video"],enlace:"video.html#campanas",comentario:"",firma:""},
+{nombre:"Asia Café",que:"Café en Pereira",foto:"g-asia",texto:"Fotos de la comida, las bebidas y el lugar para sus redes.",etiquetas:["Fotografía","Redes sociales"],enlace:"",comentario:"",firma:""},
+{nombre:"UTP",que:"Universidad Tecnológica de Pereira",foto:"g-utp50",texto:"Piezas para los 50 años de la Escuela de Español y para encuentros regionales.",etiquetas:["Diseño","Redes sociales"],enlace:"diseno.html#redes",comentario:"",firma:""},
+{nombre:"ASEUTP",que:"Asociación de Egresados UTP",foto:"g-aseutp",texto:"Piezas y videos para la campaña de Navidad y la brigada de salud.",etiquetas:["Campañas","Video"],enlace:"video.html#campanas",comentario:"",firma:""},
+{nombre:"Ministerio de Cultura",que:"Con la Cité internationale des arts",foto:"g-ministerio",texto:"Afiche del Open Studio, una noche de instalación y performance.",etiquetas:["Afiches"],enlace:"diseno.html#afiches",comentario:"",firma:""},
+{nombre:"Fondo Lunaria",que:"Acuerpando un Rebulú",foto:"g-lunaria",texto:"Producción audiovisual y afiches para talleres de danza y bienestar.",etiquetas:["Afiches","Audiovisual"],enlace:"diseno.html#afiches",comentario:"",firma:""},
 {nombre:"Mesa Diversa",que:"Acuerpando Tránsitos Diversos",foto:"g-diversa",texto:"Producción audiovisual, afiches y la imagen de la Kiki Ball.",etiquetas:["Afiches","Audiovisual"],enlace:"diseno.html#afiches",comentario:"",firma:""},
+{nombre:"Segments",que:"Marca de moda",foto:"g-segments",texto:"Fotografía y diseño gráfico para presentar la colección completa.",etiquetas:["Fotografía","Diseño"],enlace:"fotografia.html#coleccion-segmental",comentario:"",firma:""},
 {nombre:"Generación V+",que:"Risaralda",foto:"g-genv",texto:"Una página con herramientas para quienes enfrentan violencias digitales.",etiquetas:["Diseño web"],enlace:"diseno.html#web",comentario:"",firma:""},
-{nombre:"Eleganza",que:"Academia de belleza",foto:"g-eleganza",texto:"Publicaciones para redes y el video de marca «Tu futuro empieza aquí».",etiquetas:["Redes sociales","Video"],enlace:"video.html#marcas",comentario:"",firma:""},
-{nombre:"Dr. Mauricio Franco",que:"Implantes y rehabilitación oral",foto:"g-mauricio",texto:"Un tema complicado, contado con palabras simples y buenas imágenes.",etiquetas:["Redes sociales"],enlace:"diseno.html#redes-medico",comentario:"",firma:""},
 {nombre:"Saint & Co",que:"Servicios legales",foto:"g-saint",texto:"Videos para presentar al equipo y explicar lo que hacen.",etiquetas:["Video de marca"],enlace:"video.html#marcas",comentario:"",firma:""}
 ];
