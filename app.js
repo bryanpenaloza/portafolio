@@ -81,15 +81,15 @@ if($('.pista')){const p=$('.pista'),base=[...p.children];for(let k=0;k<2;k++)bas
 
 /* camino de servicios */
 if($('.ruta')){const RU={d:['0 0 1280 1560','M1330 0C1160 20 1040 60 960 150C880 250 850 365 930 372C1010 375 1000 240 880 228C700 205 460 290 410 400C370 520 640 460 710 555C750 610 740 640 762 655C800 765 1050 690 1100 800C1120 880 960 890 880 925C780 965 620 900 520 1000C450 1060 460 1100 486 1124C520 1235 760 1250 820 1180C870 1105 760 1060 740 1160C710 1300 520 1350 397 1404C240 1470 80 1500 -50 1500'],
- c:['0 0 390 1240','M420 20C300 20 200 40 200 100C200 190 60 190 60 250C60 330 230 270 200 390C180 470 340 420 330 480C320 560 210 460 200 520C190 610 60 590 70 660C80 720 200 660 200 715C200 800 340 780 340 850C340 910 200 860 180 920C160 990 330 990 320 1040C310 1080 230 1050 220 1122C210 1210 60 1220 -30 1220']};
+ c:['0 0 390 1440','M430 14C300 0 56 8 56 110V180C56 272 118 256 195 264C272 272 334 256 334 348V408C334 500 272 484 195 492C118 500 56 484 56 576V636C56 728 118 712 195 720C272 728 334 712 334 804V864C334 956 272 940 195 948C118 956 56 940 56 1032V1092C56 1184 118 1168 195 1176C272 1184 334 1168 334 1260V1320C334 1418 250 1402 170 1408C100 1412 40 1424 -40 1420']};
  const sv=$('.ruta'),pa=$$('path',sv),sr=$$('.srv');let modo,tl;
  const poner=()=>{const m=cel()?'c':'d';if(m===modo)return;modo=m;sv.setAttribute('viewBox',RU[m][0]);pa.forEach(p=>p.setAttribute('d',RU[m][1]));
   sr.forEach(s=>{s.style.left=`var(--${m=='c'?'mx':'x'})`;s.style.top=`var(--${m=='c'?'my':'y'})`});
-  if(quieto)return;if(tl){tl.scrollTrigger.kill();tl.kill()}
+  if(quieto)return;if(tl){tl.scrollTrigger.kill();tl.kill();gsap.set('.srv span,.srv p,.srv .ico',{clearProps:'all'})}
   const L=pa[1].getTotalLength(),vb=RU[m][0].split(' ').map(Number);
   const fr=sr.map(s=>{const cs=getComputedStyle(s),y=parseFloat(s.style.getPropertyValue(m=='c'?'--my':'--y'))/100*vb[3],x=parseFloat(s.style.getPropertyValue(m=='c'?'--mx':'--x'))/100*vb[2];let b=0,bd=1e9;for(let i=0;i<=300;i++){const q=pa[1].getPointAtLength(L*i/300),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=i/300}}return b});
-  tl=gsap.timeline({scrollTrigger:{trigger:'.cam',start:'top 70%',end:'bottom 72%',scrub:1.2}});tl.fromTo(pa[1],{drawSVG:'0%'},{drawSVG:'100%',duration:1,ease:'none'},0);
-  sr.forEach((s,i)=>{const t=Math.max(0,fr[i]-.05);tl.fromTo($$('h3 span',s),{opacity:0,y:40},{opacity:1,y:0,duration:.05,ease:'back.out(2)'},t).fromTo($('.ico',s),{scale:0,rotation:-60},{scale:1,rotation:0,duration:.06,ease:'back.out(3.5)'},t).fromTo($('p',s),{scale:0,opacity:0},{scale:1,opacity:1,duration:.05,ease:'back.out(3)'},t+.03)});ScrollTrigger.refresh()};
+  tl=gsap.timeline({scrollTrigger:{trigger:'.cam',start:m=='c'?'top 82%':'top 70%',end:m=='c'?'bottom 92%':'bottom 72%',scrub:1.2}});tl.fromTo(pa[1],{drawSVG:'0%'},{drawSVG:'100%',duration:1,ease:'none'},0);
+  sr.forEach((s,i)=>{const t=Math.max(0,fr[i]-.05);if(m=='c'){tl.fromTo($('.ico',s),{scale:0},{scale:1,duration:.05,ease:'back.out(2)'},t).fromTo([...$$('h3 span',s),$('p',s)],{opacity:0,y:18},{opacity:1,y:0,duration:.045,ease:'power2.out'},t+.01);return}tl.fromTo($$('h3 span',s),{opacity:0,y:40},{opacity:1,y:0,duration:.05,ease:'back.out(2)'},t).fromTo($('.ico',s),{scale:0,rotation:-60},{scale:1,rotation:0,duration:.06,ease:'back.out(3.5)'},t).fromTo($('p',s),{scale:0,opacity:0},{scale:1,opacity:1,duration:.05,ease:'back.out(3)'},t+.03)});ScrollTrigger.refresh()};
  poner();addEventListener('resize',poner)}
 
 /* clientes: lista + baraja. Los datos están en clientes.js */
