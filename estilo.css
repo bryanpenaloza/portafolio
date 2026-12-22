@@ -72,7 +72,7 @@ html{scrollbar-color:var(--m) transparent;scrollbar-width:thin}
 .rej{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 26px;padding:0 8px}
 .tar{display:block}
 .tar .marco{position:relative;aspect-ratio:20/27;border-radius:var(--r);overflow:hidden;background:var(--crema)}
-.tar .marco>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv{visibility:hidden}.tar .marco>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tar .pie{display:flex;align-items:center;gap:13px;padding:13px 10px 0 0}
 .tar .pie img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
 .tar h3{font-size:26px;line-height:1}
@@ -168,8 +168,8 @@ a:hover>.flecha .fv::before,a:hover .pie .flecha .fv::before,a:focus-visible .fl
 .cont .cie:hover{background:var(--tinta);color:#fff}
 /* menu celular */
 .menu{position:fixed;inset:0;z-index:45;background:var(--lila);visibility:hidden;display:grid;align-content:center;padding:0 24px;gap:4px}
-.menu a{font:900 68px/1 var(--d);color:var(--m);text-transform:uppercase;overflow:hidden}
-.menu a span{display:block}
+.menu a{font:900 min(68px,16.4vw)/1 var(--d);color:var(--m);text-transform:uppercase;overflow:hidden}
+.menu a span{display:block}.menu a{padding:.2em .06em .06em;margin:-.2em -.06em -.06em}
 @media(max-width:800px){
  .nav{grid-template-columns:auto 1fr;padding:14px 16px;align-items:center}.nav .izq,.nav .der{display:none}
  .marca{font-size:28px}
@@ -178,7 +178,7 @@ a:hover>.flecha .fv::before,a:hover .pie .flecha .fv::before,a:focus-visible .fl
  .hero{padding-top:92px}
  .hero h1{font-size:20.5vw}
  .chapa{font-size:12px;padding:6px 14px}
- .camina{width:172vw;min-width:0;max-width:none;margin:14px 0 0 -4vw}
+ .camina{width:109vw;min-width:0;max-width:none;margin:14px 0 0 -4.6vw}
  .lazo{width:62vw;top:250px}.lazo.i{left:-49vw}.lazo.d{right:-49vw}
  .cinta{margin-top:14px;min-width:760px}
  .sobre p{font-size:11.3vw}
@@ -204,3 +204,7 @@ a:hover>.flecha .fv::before,a:hover .pie .flecha .fv::before,a:focus-visible .fl
 @media(prefers-reduced-motion:reduce){.gira,.late,.abre,.pasea{animation:none}#carga{display:none}}
 /* la última letra se sale un poco de su caja: aire a la derecha para que la máscara no la corte */
 .hero h1 .l,.enorme .l,.sh h1 .l,.enm{padding-right:.1em!important;margin-right:-.1em!important;padding-left:.06em!important;margin-left:-.06em!important}
+.hero h1 .l,.sh h1 .l{padding-bottom:.1em;margin-bottom:-.1em}
+@media(max-width:800px){.srv h3{font-size:9.2vw}.gira,.late,.abre,.pasea{animation-iteration-count:2}}
+/* etiquetas completas en el celular */
+@media(max-width:800px){.hero .tit .chapa:nth-of-type(1){left:2%!important}.hero .tit .chapa:nth-of-type(3){right:3%!important}.sobre .chapa.v:nth-of-type(2){left:-1%!important}}

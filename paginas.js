@@ -94,7 +94,7 @@ function diseno(BP){const {$,$$,R,quieto,raton,cel}=BP,abrir=visor(BP);S.abrir=a
   gsap.ticker.add((t,dt)=>{if(!ve||pau||enc||oc||!el.length||document.hidden||BP.lenis?.isStopped)return;p+=Math.min(dt,60)/1000/DUR;if(p>=1){p=1;barra();mue(1)}else barra()})}
  /* prendas en 3D: giran despacio y se pueden mover con el dedo o el cursor */
  {const D={paisa:{color:'#e9e4d8',f:{y:.21,w:.12},e:{y:.045,w:.375}},miga:{color:'#17171a',f:{y:.19,w:.2},e:{y:.05,w:.39}},negra:{color:'#74492a',f:{y:.21,w:.14},e:{y:.035,w:.41}}},TAU=Math.PI*2;
-  const monta=async g=>{const id=g.dataset.p3,c=$('canvas',g),bt=$('.vta',g),d=D[id];let m;try{m=await(await import('./prenda3d.js?v=20261222')).prenda(c,{...d,f:{...d.f,src:`prendas/${id}-f.webp`},e:{...d.e,src:`prendas/${id}-e.webp`}})}catch(e){const i=new Image;i.src=`prendas/${id}-e.webp`;i.alt='';i.style.cssText='position:absolute;inset:12% 22% 24%;width:56%;height:64%;object-fit:contain';g.append(i);bt.remove();return}
+  const monta=async g=>{const id=g.dataset.p3,c=$('canvas',g),bt=$('.vta',g),d=D[id];let m;try{m=await(await import('./prenda3d.js?v=20261222b')).prenda(c,{...d,f:{...d.f,src:`prendas/${id}-f.webp`},e:{...d.e,src:`prendas/${id}-e.webp`}})}catch(e){const i=new Image;i.src=`prendas/${id}-e.webp`;i.alt='';i.style.cssText='position:absolute;inset:12% 22% 24%;width:56%;height:64%;object-fit:contain';g.append(i);bt.remove();return}
    let a=-.5+Math.random()*.3,v=0,x=null,ve=false,obj=null,esp=0,i=0;const sucio=()=>{m.pinta(a,i)};m.med();sucio();g.classList.add('va');
    new IntersectionObserver(e=>ve=e[0].isIntersecting).observe(g);new ResizeObserver(()=>{m.med();sucio()}).observe(c);
    const esta=()=>Math.cos(a)<0,tx=()=>{const t=esta()?'Ver frente':'Ver espalda';if(bt.textContent!=t)bt.textContent=t};
